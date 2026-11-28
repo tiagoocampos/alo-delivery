@@ -82,3 +82,19 @@ export class OrderCannotBeCanceledError extends AppError {
         Object.setPrototypeOf(this, OrderCannotBeCanceledError.prototype);
     }
 }
+
+export class ManualOrderPlanRequiredError extends AppError {
+    constructor() {
+        super("Lançar pedido pelo painel está disponível apenas no plano completo", 403);
+        this.name = "ManualOrderPlanRequiredError";
+        Object.setPrototypeOf(this, ManualOrderPlanRequiredError.prototype);
+    }
+}
+
+export class ChangeForTooLowError extends AppError {
+    constructor(total: number) {
+        super(`O troco precisa ser para um valor maior ou igual ao total (${formatCentsToBRL(total)})`, 422);
+        this.name = "ChangeForTooLowError";
+        Object.setPrototypeOf(this, ChangeForTooLowError.prototype);
+    }
+}

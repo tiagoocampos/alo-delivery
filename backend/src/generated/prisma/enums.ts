@@ -50,6 +50,14 @@ export const OrderOrigin = {
 export type OrderOrigin = (typeof OrderOrigin)[keyof typeof OrderOrigin]
 
 
+export const DeliveryType = {
+  delivery: 'delivery',
+  pickup: 'pickup'
+} as const
+
+export type DeliveryType = (typeof DeliveryType)[keyof typeof DeliveryType]
+
+
 export const ProductAvailability = {
   ambos: 'ambos',
   delivery: 'delivery',

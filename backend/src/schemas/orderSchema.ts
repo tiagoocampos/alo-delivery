@@ -88,3 +88,31 @@ export const createOrderPushSubscriptionSchema =
             }),
         })
     })
+
+// Pedido lançado pelo lojista no painel (cliente que ligou ou chamou no WhatsApp).
+// Itens no mesmo formato do storefront; o preço é sempre recalculado no servidor.
+export const createManualOrderSchema =
+    z.object({
+        body: z.object({
+            // Gerado pelo painel: reenvio do mesmo pedido (falha de rede) não duplica.
+            clientId: z.string().uuid({ message: "Identificador inválido" }).optional(),
+            deliveryType: z.enum(["delivery", "pickup"], { message: "Escolha Entrega ou Retirada" }),
+            customerName: z.string().trim().min(1, { message: "O nome do cliente é obrigatório" }).max(120),
+            customerPhone: phoneSchema,
+            address: z.string().trim().max(300, { message: "Endereço muito longo" }).optional(),
+            paymentMethod: z.enum(["dinheiro", "pix", "cartao_debito", "cartao_credito"], {
+                message: "Forma de pagamento inválida"
+            }),
+            changeFor: z.number().int().positive({ message: "Valor do troco inválido" }).max(100_000_000).optional(),
+            note: z.string().trim().max(500, { message: "A observação pode ter até 500 caracteres" }).optional(),
+            // Taxa ajustada pelo lojista. Sem ela, vale a taxa da loja.
+            deliveryFee: z.number().int().min(0, { message: "Taxa inválida" }).max(10_000_000).optional(),
+            items: z
+                .array(z.union([normalOrderItemSchema, sizeOrderItemSchema]))
+                .min(1, { message: "O pedido precisa de pelo menos um item" })
+                .max(100, { message: "O pedido pode ter no máximo 100 itens" }),
+        }).refine((body) => body.deliveryType === "pickup" || Boolean(body.address), {
+            message: "O endereço de entrega é obrigatório",
+            path: ["address"],
+        })
+    })

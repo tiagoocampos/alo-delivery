@@ -2201,6 +2201,10 @@ export const OrderScalarFieldEnum = {
   total: 'total',
   paymentMethod: 'paymentMethod',
   tableLabel: 'tableLabel',
+  deliveryType: 'deliveryType',
+  changeFor: 'changeFor',
+  note: 'note',
+  source: 'source',
   closedAt: 'closedAt',
   cancelReason: 'cancelReason',
   canceledBy: 'canceledBy',
@@ -2514,6 +2518,20 @@ export type EnumPaymentMethodFieldRefInput<$PrismaModel> = FieldRefInputType<$Pr
  * Reference to a field of type 'PaymentMethod[]'
  */
 export type ListEnumPaymentMethodFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PaymentMethod[]'>
+    
+
+
+/**
+ * Reference to a field of type 'DeliveryType'
+ */
+export type EnumDeliveryTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DeliveryType'>
+    
+
+
+/**
+ * Reference to a field of type 'DeliveryType[]'
+ */
+export type ListEnumDeliveryTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DeliveryType[]'>
     
 
 

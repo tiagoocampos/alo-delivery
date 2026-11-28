@@ -40,6 +40,12 @@ enum OrderOrigin {
   balcao
 }
 
+// Entrega ou retirada na loja. Pedidos antigos (storefront) são todos entrega.
+enum DeliveryType {
+  delivery
+  pickup
+}
+
 enum ProductAvailability {
   ambos
   delivery
@@ -339,6 +345,10 @@ model Order {
   total         Int // centavos
   paymentMethod PaymentMethod? @map("payment_method") // null só em mesa de balcão ainda aberta
   tableLabel    String?        @map("table_label") // "Mesa 2" — só em venda de mesa
+  deliveryType  DeliveryType   @default(delivery) @map("delivery_type")
+  changeFor     Int?           @map("change_for") // centavos — "troco para" no pagamento em dinheiro
+  note          String? // observação geral do pedido
+  source        String? // "painel" = lançado pelo lojista; null = storefront ou PDV
   closedAt      DateTime?      @map("closed_at") // fechamento da conta; define o dia da venda de balcão
   cancelReason  String?        @map("cancel_reason")
   canceledBy    CanceledBy?    @map("canceled_by")

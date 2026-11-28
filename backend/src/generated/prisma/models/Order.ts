@@ -30,12 +30,14 @@ export type OrderAvgAggregateOutputType = {
   subtotal: number | null
   deliveryFee: number | null
   total: number | null
+  changeFor: number | null
 }
 
 export type OrderSumAggregateOutputType = {
   subtotal: number | null
   deliveryFee: number | null
   total: number | null
+  changeFor: number | null
 }
 
 export type OrderMinAggregateOutputType = {
@@ -53,6 +55,10 @@ export type OrderMinAggregateOutputType = {
   total: number | null
   paymentMethod: $Enums.PaymentMethod | null
   tableLabel: string | null
+  deliveryType: $Enums.DeliveryType | null
+  changeFor: number | null
+  note: string | null
+  source: string | null
   closedAt: Date | null
   cancelReason: string | null
   canceledBy: $Enums.CanceledBy | null
@@ -75,6 +81,10 @@ export type OrderMaxAggregateOutputType = {
   total: number | null
   paymentMethod: $Enums.PaymentMethod | null
   tableLabel: string | null
+  deliveryType: $Enums.DeliveryType | null
+  changeFor: number | null
+  note: string | null
+  source: string | null
   closedAt: Date | null
   cancelReason: string | null
   canceledBy: $Enums.CanceledBy | null
@@ -97,6 +107,10 @@ export type OrderCountAggregateOutputType = {
   total: number
   paymentMethod: number
   tableLabel: number
+  deliveryType: number
+  changeFor: number
+  note: number
+  source: number
   closedAt: number
   cancelReason: number
   canceledBy: number
@@ -110,12 +124,14 @@ export type OrderAvgAggregateInputType = {
   subtotal?: true
   deliveryFee?: true
   total?: true
+  changeFor?: true
 }
 
 export type OrderSumAggregateInputType = {
   subtotal?: true
   deliveryFee?: true
   total?: true
+  changeFor?: true
 }
 
 export type OrderMinAggregateInputType = {
@@ -133,6 +149,10 @@ export type OrderMinAggregateInputType = {
   total?: true
   paymentMethod?: true
   tableLabel?: true
+  deliveryType?: true
+  changeFor?: true
+  note?: true
+  source?: true
   closedAt?: true
   cancelReason?: true
   canceledBy?: true
@@ -155,6 +175,10 @@ export type OrderMaxAggregateInputType = {
   total?: true
   paymentMethod?: true
   tableLabel?: true
+  deliveryType?: true
+  changeFor?: true
+  note?: true
+  source?: true
   closedAt?: true
   cancelReason?: true
   canceledBy?: true
@@ -177,6 +201,10 @@ export type OrderCountAggregateInputType = {
   total?: true
   paymentMethod?: true
   tableLabel?: true
+  deliveryType?: true
+  changeFor?: true
+  note?: true
+  source?: true
   closedAt?: true
   cancelReason?: true
   canceledBy?: true
@@ -286,6 +314,10 @@ export type OrderGroupByOutputType = {
   total: number
   paymentMethod: $Enums.PaymentMethod | null
   tableLabel: string | null
+  deliveryType: $Enums.DeliveryType
+  changeFor: number | null
+  note: string | null
+  source: string | null
   closedAt: Date | null
   cancelReason: string | null
   canceledBy: $Enums.CanceledBy | null
@@ -331,6 +363,10 @@ export type OrderWhereInput = {
   total?: Prisma.IntFilter<"Order"> | number
   paymentMethod?: Prisma.EnumPaymentMethodNullableFilter<"Order"> | $Enums.PaymentMethod | null
   tableLabel?: Prisma.StringNullableFilter<"Order"> | string | null
+  deliveryType?: Prisma.EnumDeliveryTypeFilter<"Order"> | $Enums.DeliveryType
+  changeFor?: Prisma.IntNullableFilter<"Order"> | number | null
+  note?: Prisma.StringNullableFilter<"Order"> | string | null
+  source?: Prisma.StringNullableFilter<"Order"> | string | null
   closedAt?: Prisma.DateTimeNullableFilter<"Order"> | Date | string | null
   cancelReason?: Prisma.StringNullableFilter<"Order"> | string | null
   canceledBy?: Prisma.EnumCanceledByNullableFilter<"Order"> | $Enums.CanceledBy | null
@@ -357,6 +393,10 @@ export type OrderOrderByWithRelationInput = {
   total?: Prisma.SortOrder
   paymentMethod?: Prisma.SortOrderInput | Prisma.SortOrder
   tableLabel?: Prisma.SortOrderInput | Prisma.SortOrder
+  deliveryType?: Prisma.SortOrder
+  changeFor?: Prisma.SortOrderInput | Prisma.SortOrder
+  note?: Prisma.SortOrderInput | Prisma.SortOrder
+  source?: Prisma.SortOrderInput | Prisma.SortOrder
   closedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   cancelReason?: Prisma.SortOrderInput | Prisma.SortOrder
   canceledBy?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -387,6 +427,10 @@ export type OrderWhereUniqueInput = Prisma.AtLeast<{
   total?: Prisma.IntFilter<"Order"> | number
   paymentMethod?: Prisma.EnumPaymentMethodNullableFilter<"Order"> | $Enums.PaymentMethod | null
   tableLabel?: Prisma.StringNullableFilter<"Order"> | string | null
+  deliveryType?: Prisma.EnumDeliveryTypeFilter<"Order"> | $Enums.DeliveryType
+  changeFor?: Prisma.IntNullableFilter<"Order"> | number | null
+  note?: Prisma.StringNullableFilter<"Order"> | string | null
+  source?: Prisma.StringNullableFilter<"Order"> | string | null
   closedAt?: Prisma.DateTimeNullableFilter<"Order"> | Date | string | null
   cancelReason?: Prisma.StringNullableFilter<"Order"> | string | null
   canceledBy?: Prisma.EnumCanceledByNullableFilter<"Order"> | $Enums.CanceledBy | null
@@ -413,6 +457,10 @@ export type OrderOrderByWithAggregationInput = {
   total?: Prisma.SortOrder
   paymentMethod?: Prisma.SortOrderInput | Prisma.SortOrder
   tableLabel?: Prisma.SortOrderInput | Prisma.SortOrder
+  deliveryType?: Prisma.SortOrder
+  changeFor?: Prisma.SortOrderInput | Prisma.SortOrder
+  note?: Prisma.SortOrderInput | Prisma.SortOrder
+  source?: Prisma.SortOrderInput | Prisma.SortOrder
   closedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   cancelReason?: Prisma.SortOrderInput | Prisma.SortOrder
   canceledBy?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -443,6 +491,10 @@ export type OrderScalarWhereWithAggregatesInput = {
   total?: Prisma.IntWithAggregatesFilter<"Order"> | number
   paymentMethod?: Prisma.EnumPaymentMethodNullableWithAggregatesFilter<"Order"> | $Enums.PaymentMethod | null
   tableLabel?: Prisma.StringNullableWithAggregatesFilter<"Order"> | string | null
+  deliveryType?: Prisma.EnumDeliveryTypeWithAggregatesFilter<"Order"> | $Enums.DeliveryType
+  changeFor?: Prisma.IntNullableWithAggregatesFilter<"Order"> | number | null
+  note?: Prisma.StringNullableWithAggregatesFilter<"Order"> | string | null
+  source?: Prisma.StringNullableWithAggregatesFilter<"Order"> | string | null
   closedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Order"> | Date | string | null
   cancelReason?: Prisma.StringNullableWithAggregatesFilter<"Order"> | string | null
   canceledBy?: Prisma.EnumCanceledByNullableWithAggregatesFilter<"Order"> | $Enums.CanceledBy | null
@@ -463,6 +515,10 @@ export type OrderCreateInput = {
   total: number
   paymentMethod?: $Enums.PaymentMethod | null
   tableLabel?: string | null
+  deliveryType?: $Enums.DeliveryType
+  changeFor?: number | null
+  note?: string | null
+  source?: string | null
   closedAt?: Date | string | null
   cancelReason?: string | null
   canceledBy?: $Enums.CanceledBy | null
@@ -489,6 +545,10 @@ export type OrderUncheckedCreateInput = {
   total: number
   paymentMethod?: $Enums.PaymentMethod | null
   tableLabel?: string | null
+  deliveryType?: $Enums.DeliveryType
+  changeFor?: number | null
+  note?: string | null
+  source?: string | null
   closedAt?: Date | string | null
   cancelReason?: string | null
   canceledBy?: $Enums.CanceledBy | null
@@ -511,6 +571,10 @@ export type OrderUpdateInput = {
   total?: Prisma.IntFieldUpdateOperationsInput | number
   paymentMethod?: Prisma.NullableEnumPaymentMethodFieldUpdateOperationsInput | $Enums.PaymentMethod | null
   tableLabel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deliveryType?: Prisma.EnumDeliveryTypeFieldUpdateOperationsInput | $Enums.DeliveryType
+  changeFor?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  source?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   closedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   cancelReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   canceledBy?: Prisma.NullableEnumCanceledByFieldUpdateOperationsInput | $Enums.CanceledBy | null
@@ -537,6 +601,10 @@ export type OrderUncheckedUpdateInput = {
   total?: Prisma.IntFieldUpdateOperationsInput | number
   paymentMethod?: Prisma.NullableEnumPaymentMethodFieldUpdateOperationsInput | $Enums.PaymentMethod | null
   tableLabel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deliveryType?: Prisma.EnumDeliveryTypeFieldUpdateOperationsInput | $Enums.DeliveryType
+  changeFor?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  source?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   closedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   cancelReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   canceledBy?: Prisma.NullableEnumCanceledByFieldUpdateOperationsInput | $Enums.CanceledBy | null
@@ -561,6 +629,10 @@ export type OrderCreateManyInput = {
   total: number
   paymentMethod?: $Enums.PaymentMethod | null
   tableLabel?: string | null
+  deliveryType?: $Enums.DeliveryType
+  changeFor?: number | null
+  note?: string | null
+  source?: string | null
   closedAt?: Date | string | null
   cancelReason?: string | null
   canceledBy?: $Enums.CanceledBy | null
@@ -581,6 +653,10 @@ export type OrderUpdateManyMutationInput = {
   total?: Prisma.IntFieldUpdateOperationsInput | number
   paymentMethod?: Prisma.NullableEnumPaymentMethodFieldUpdateOperationsInput | $Enums.PaymentMethod | null
   tableLabel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deliveryType?: Prisma.EnumDeliveryTypeFieldUpdateOperationsInput | $Enums.DeliveryType
+  changeFor?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  source?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   closedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   cancelReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   canceledBy?: Prisma.NullableEnumCanceledByFieldUpdateOperationsInput | $Enums.CanceledBy | null
@@ -603,6 +679,10 @@ export type OrderUncheckedUpdateManyInput = {
   total?: Prisma.IntFieldUpdateOperationsInput | number
   paymentMethod?: Prisma.NullableEnumPaymentMethodFieldUpdateOperationsInput | $Enums.PaymentMethod | null
   tableLabel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deliveryType?: Prisma.EnumDeliveryTypeFieldUpdateOperationsInput | $Enums.DeliveryType
+  changeFor?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  source?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   closedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   cancelReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   canceledBy?: Prisma.NullableEnumCanceledByFieldUpdateOperationsInput | $Enums.CanceledBy | null
@@ -640,6 +720,10 @@ export type OrderCountOrderByAggregateInput = {
   total?: Prisma.SortOrder
   paymentMethod?: Prisma.SortOrder
   tableLabel?: Prisma.SortOrder
+  deliveryType?: Prisma.SortOrder
+  changeFor?: Prisma.SortOrder
+  note?: Prisma.SortOrder
+  source?: Prisma.SortOrder
   closedAt?: Prisma.SortOrder
   cancelReason?: Prisma.SortOrder
   canceledBy?: Prisma.SortOrder
@@ -651,6 +735,7 @@ export type OrderAvgOrderByAggregateInput = {
   subtotal?: Prisma.SortOrder
   deliveryFee?: Prisma.SortOrder
   total?: Prisma.SortOrder
+  changeFor?: Prisma.SortOrder
 }
 
 export type OrderMaxOrderByAggregateInput = {
@@ -668,6 +753,10 @@ export type OrderMaxOrderByAggregateInput = {
   total?: Prisma.SortOrder
   paymentMethod?: Prisma.SortOrder
   tableLabel?: Prisma.SortOrder
+  deliveryType?: Prisma.SortOrder
+  changeFor?: Prisma.SortOrder
+  note?: Prisma.SortOrder
+  source?: Prisma.SortOrder
   closedAt?: Prisma.SortOrder
   cancelReason?: Prisma.SortOrder
   canceledBy?: Prisma.SortOrder
@@ -690,6 +779,10 @@ export type OrderMinOrderByAggregateInput = {
   total?: Prisma.SortOrder
   paymentMethod?: Prisma.SortOrder
   tableLabel?: Prisma.SortOrder
+  deliveryType?: Prisma.SortOrder
+  changeFor?: Prisma.SortOrder
+  note?: Prisma.SortOrder
+  source?: Prisma.SortOrder
   closedAt?: Prisma.SortOrder
   cancelReason?: Prisma.SortOrder
   canceledBy?: Prisma.SortOrder
@@ -701,6 +794,7 @@ export type OrderSumOrderByAggregateInput = {
   subtotal?: Prisma.SortOrder
   deliveryFee?: Prisma.SortOrder
   total?: Prisma.SortOrder
+  changeFor?: Prisma.SortOrder
 }
 
 export type OrderScalarRelationFilter = {
@@ -760,6 +854,10 @@ export type EnumOrderStatusFieldUpdateOperationsInput = {
 
 export type NullableEnumPaymentMethodFieldUpdateOperationsInput = {
   set?: $Enums.PaymentMethod | null
+}
+
+export type EnumDeliveryTypeFieldUpdateOperationsInput = {
+  set?: $Enums.DeliveryType
 }
 
 export type NullableEnumCanceledByFieldUpdateOperationsInput = {
@@ -849,6 +947,10 @@ export type OrderCreateWithoutTenantInput = {
   total: number
   paymentMethod?: $Enums.PaymentMethod | null
   tableLabel?: string | null
+  deliveryType?: $Enums.DeliveryType
+  changeFor?: number | null
+  note?: string | null
+  source?: string | null
   closedAt?: Date | string | null
   cancelReason?: string | null
   canceledBy?: $Enums.CanceledBy | null
@@ -873,6 +975,10 @@ export type OrderUncheckedCreateWithoutTenantInput = {
   total: number
   paymentMethod?: $Enums.PaymentMethod | null
   tableLabel?: string | null
+  deliveryType?: $Enums.DeliveryType
+  changeFor?: number | null
+  note?: string | null
+  source?: string | null
   closedAt?: Date | string | null
   cancelReason?: string | null
   canceledBy?: $Enums.CanceledBy | null
@@ -926,6 +1032,10 @@ export type OrderScalarWhereInput = {
   total?: Prisma.IntFilter<"Order"> | number
   paymentMethod?: Prisma.EnumPaymentMethodNullableFilter<"Order"> | $Enums.PaymentMethod | null
   tableLabel?: Prisma.StringNullableFilter<"Order"> | string | null
+  deliveryType?: Prisma.EnumDeliveryTypeFilter<"Order"> | $Enums.DeliveryType
+  changeFor?: Prisma.IntNullableFilter<"Order"> | number | null
+  note?: Prisma.StringNullableFilter<"Order"> | string | null
+  source?: Prisma.StringNullableFilter<"Order"> | string | null
   closedAt?: Prisma.DateTimeNullableFilter<"Order"> | Date | string | null
   cancelReason?: Prisma.StringNullableFilter<"Order"> | string | null
   canceledBy?: Prisma.EnumCanceledByNullableFilter<"Order"> | $Enums.CanceledBy | null
@@ -946,6 +1056,10 @@ export type OrderCreateWithoutPushSubscriptionsInput = {
   total: number
   paymentMethod?: $Enums.PaymentMethod | null
   tableLabel?: string | null
+  deliveryType?: $Enums.DeliveryType
+  changeFor?: number | null
+  note?: string | null
+  source?: string | null
   closedAt?: Date | string | null
   cancelReason?: string | null
   canceledBy?: $Enums.CanceledBy | null
@@ -971,6 +1085,10 @@ export type OrderUncheckedCreateWithoutPushSubscriptionsInput = {
   total: number
   paymentMethod?: $Enums.PaymentMethod | null
   tableLabel?: string | null
+  deliveryType?: $Enums.DeliveryType
+  changeFor?: number | null
+  note?: string | null
+  source?: string | null
   closedAt?: Date | string | null
   cancelReason?: string | null
   canceledBy?: $Enums.CanceledBy | null
@@ -1008,6 +1126,10 @@ export type OrderUpdateWithoutPushSubscriptionsInput = {
   total?: Prisma.IntFieldUpdateOperationsInput | number
   paymentMethod?: Prisma.NullableEnumPaymentMethodFieldUpdateOperationsInput | $Enums.PaymentMethod | null
   tableLabel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deliveryType?: Prisma.EnumDeliveryTypeFieldUpdateOperationsInput | $Enums.DeliveryType
+  changeFor?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  source?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   closedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   cancelReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   canceledBy?: Prisma.NullableEnumCanceledByFieldUpdateOperationsInput | $Enums.CanceledBy | null
@@ -1033,6 +1155,10 @@ export type OrderUncheckedUpdateWithoutPushSubscriptionsInput = {
   total?: Prisma.IntFieldUpdateOperationsInput | number
   paymentMethod?: Prisma.NullableEnumPaymentMethodFieldUpdateOperationsInput | $Enums.PaymentMethod | null
   tableLabel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deliveryType?: Prisma.EnumDeliveryTypeFieldUpdateOperationsInput | $Enums.DeliveryType
+  changeFor?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  source?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   closedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   cancelReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   canceledBy?: Prisma.NullableEnumCanceledByFieldUpdateOperationsInput | $Enums.CanceledBy | null
@@ -1054,6 +1180,10 @@ export type OrderCreateWithoutItemsInput = {
   total: number
   paymentMethod?: $Enums.PaymentMethod | null
   tableLabel?: string | null
+  deliveryType?: $Enums.DeliveryType
+  changeFor?: number | null
+  note?: string | null
+  source?: string | null
   closedAt?: Date | string | null
   cancelReason?: string | null
   canceledBy?: $Enums.CanceledBy | null
@@ -1079,6 +1209,10 @@ export type OrderUncheckedCreateWithoutItemsInput = {
   total: number
   paymentMethod?: $Enums.PaymentMethod | null
   tableLabel?: string | null
+  deliveryType?: $Enums.DeliveryType
+  changeFor?: number | null
+  note?: string | null
+  source?: string | null
   closedAt?: Date | string | null
   cancelReason?: string | null
   canceledBy?: $Enums.CanceledBy | null
@@ -1116,6 +1250,10 @@ export type OrderUpdateWithoutItemsInput = {
   total?: Prisma.IntFieldUpdateOperationsInput | number
   paymentMethod?: Prisma.NullableEnumPaymentMethodFieldUpdateOperationsInput | $Enums.PaymentMethod | null
   tableLabel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deliveryType?: Prisma.EnumDeliveryTypeFieldUpdateOperationsInput | $Enums.DeliveryType
+  changeFor?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  source?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   closedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   cancelReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   canceledBy?: Prisma.NullableEnumCanceledByFieldUpdateOperationsInput | $Enums.CanceledBy | null
@@ -1141,6 +1279,10 @@ export type OrderUncheckedUpdateWithoutItemsInput = {
   total?: Prisma.IntFieldUpdateOperationsInput | number
   paymentMethod?: Prisma.NullableEnumPaymentMethodFieldUpdateOperationsInput | $Enums.PaymentMethod | null
   tableLabel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deliveryType?: Prisma.EnumDeliveryTypeFieldUpdateOperationsInput | $Enums.DeliveryType
+  changeFor?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  source?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   closedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   cancelReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   canceledBy?: Prisma.NullableEnumCanceledByFieldUpdateOperationsInput | $Enums.CanceledBy | null
@@ -1162,6 +1304,10 @@ export type OrderCreateWithoutCustomerInput = {
   total: number
   paymentMethod?: $Enums.PaymentMethod | null
   tableLabel?: string | null
+  deliveryType?: $Enums.DeliveryType
+  changeFor?: number | null
+  note?: string | null
+  source?: string | null
   closedAt?: Date | string | null
   cancelReason?: string | null
   canceledBy?: $Enums.CanceledBy | null
@@ -1186,6 +1332,10 @@ export type OrderUncheckedCreateWithoutCustomerInput = {
   total: number
   paymentMethod?: $Enums.PaymentMethod | null
   tableLabel?: string | null
+  deliveryType?: $Enums.DeliveryType
+  changeFor?: number | null
+  note?: string | null
+  source?: string | null
   closedAt?: Date | string | null
   cancelReason?: string | null
   canceledBy?: $Enums.CanceledBy | null
@@ -1235,6 +1385,10 @@ export type OrderCreateManyTenantInput = {
   total: number
   paymentMethod?: $Enums.PaymentMethod | null
   tableLabel?: string | null
+  deliveryType?: $Enums.DeliveryType
+  changeFor?: number | null
+  note?: string | null
+  source?: string | null
   closedAt?: Date | string | null
   cancelReason?: string | null
   canceledBy?: $Enums.CanceledBy | null
@@ -1255,6 +1409,10 @@ export type OrderUpdateWithoutTenantInput = {
   total?: Prisma.IntFieldUpdateOperationsInput | number
   paymentMethod?: Prisma.NullableEnumPaymentMethodFieldUpdateOperationsInput | $Enums.PaymentMethod | null
   tableLabel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deliveryType?: Prisma.EnumDeliveryTypeFieldUpdateOperationsInput | $Enums.DeliveryType
+  changeFor?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  source?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   closedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   cancelReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   canceledBy?: Prisma.NullableEnumCanceledByFieldUpdateOperationsInput | $Enums.CanceledBy | null
@@ -1279,6 +1437,10 @@ export type OrderUncheckedUpdateWithoutTenantInput = {
   total?: Prisma.IntFieldUpdateOperationsInput | number
   paymentMethod?: Prisma.NullableEnumPaymentMethodFieldUpdateOperationsInput | $Enums.PaymentMethod | null
   tableLabel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deliveryType?: Prisma.EnumDeliveryTypeFieldUpdateOperationsInput | $Enums.DeliveryType
+  changeFor?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  source?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   closedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   cancelReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   canceledBy?: Prisma.NullableEnumCanceledByFieldUpdateOperationsInput | $Enums.CanceledBy | null
@@ -1302,6 +1464,10 @@ export type OrderUncheckedUpdateManyWithoutTenantInput = {
   total?: Prisma.IntFieldUpdateOperationsInput | number
   paymentMethod?: Prisma.NullableEnumPaymentMethodFieldUpdateOperationsInput | $Enums.PaymentMethod | null
   tableLabel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deliveryType?: Prisma.EnumDeliveryTypeFieldUpdateOperationsInput | $Enums.DeliveryType
+  changeFor?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  source?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   closedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   cancelReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   canceledBy?: Prisma.NullableEnumCanceledByFieldUpdateOperationsInput | $Enums.CanceledBy | null
@@ -1323,6 +1489,10 @@ export type OrderCreateManyCustomerInput = {
   total: number
   paymentMethod?: $Enums.PaymentMethod | null
   tableLabel?: string | null
+  deliveryType?: $Enums.DeliveryType
+  changeFor?: number | null
+  note?: string | null
+  source?: string | null
   closedAt?: Date | string | null
   cancelReason?: string | null
   canceledBy?: $Enums.CanceledBy | null
@@ -1343,6 +1513,10 @@ export type OrderUpdateWithoutCustomerInput = {
   total?: Prisma.IntFieldUpdateOperationsInput | number
   paymentMethod?: Prisma.NullableEnumPaymentMethodFieldUpdateOperationsInput | $Enums.PaymentMethod | null
   tableLabel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deliveryType?: Prisma.EnumDeliveryTypeFieldUpdateOperationsInput | $Enums.DeliveryType
+  changeFor?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  source?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   closedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   cancelReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   canceledBy?: Prisma.NullableEnumCanceledByFieldUpdateOperationsInput | $Enums.CanceledBy | null
@@ -1367,6 +1541,10 @@ export type OrderUncheckedUpdateWithoutCustomerInput = {
   total?: Prisma.IntFieldUpdateOperationsInput | number
   paymentMethod?: Prisma.NullableEnumPaymentMethodFieldUpdateOperationsInput | $Enums.PaymentMethod | null
   tableLabel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deliveryType?: Prisma.EnumDeliveryTypeFieldUpdateOperationsInput | $Enums.DeliveryType
+  changeFor?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  source?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   closedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   cancelReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   canceledBy?: Prisma.NullableEnumCanceledByFieldUpdateOperationsInput | $Enums.CanceledBy | null
@@ -1390,6 +1568,10 @@ export type OrderUncheckedUpdateManyWithoutCustomerInput = {
   total?: Prisma.IntFieldUpdateOperationsInput | number
   paymentMethod?: Prisma.NullableEnumPaymentMethodFieldUpdateOperationsInput | $Enums.PaymentMethod | null
   tableLabel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deliveryType?: Prisma.EnumDeliveryTypeFieldUpdateOperationsInput | $Enums.DeliveryType
+  changeFor?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  source?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   closedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   cancelReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   canceledBy?: Prisma.NullableEnumCanceledByFieldUpdateOperationsInput | $Enums.CanceledBy | null
@@ -1452,6 +1634,10 @@ export type OrderSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   total?: boolean
   paymentMethod?: boolean
   tableLabel?: boolean
+  deliveryType?: boolean
+  changeFor?: boolean
+  note?: boolean
+  source?: boolean
   closedAt?: boolean
   cancelReason?: boolean
   canceledBy?: boolean
@@ -1479,6 +1665,10 @@ export type OrderSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensi
   total?: boolean
   paymentMethod?: boolean
   tableLabel?: boolean
+  deliveryType?: boolean
+  changeFor?: boolean
+  note?: boolean
+  source?: boolean
   closedAt?: boolean
   cancelReason?: boolean
   canceledBy?: boolean
@@ -1503,6 +1693,10 @@ export type OrderSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensi
   total?: boolean
   paymentMethod?: boolean
   tableLabel?: boolean
+  deliveryType?: boolean
+  changeFor?: boolean
+  note?: boolean
+  source?: boolean
   closedAt?: boolean
   cancelReason?: boolean
   canceledBy?: boolean
@@ -1527,6 +1721,10 @@ export type OrderSelectScalar = {
   total?: boolean
   paymentMethod?: boolean
   tableLabel?: boolean
+  deliveryType?: boolean
+  changeFor?: boolean
+  note?: boolean
+  source?: boolean
   closedAt?: boolean
   cancelReason?: boolean
   canceledBy?: boolean
@@ -1534,7 +1732,7 @@ export type OrderSelectScalar = {
   updatedAt?: boolean
 }
 
-export type OrderOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "tenantId" | "customerId" | "customerName" | "customerPhone" | "address" | "origin" | "clientId" | "status" | "subtotal" | "deliveryFee" | "total" | "paymentMethod" | "tableLabel" | "closedAt" | "cancelReason" | "canceledBy" | "createdAt" | "updatedAt", ExtArgs["result"]["order"]>
+export type OrderOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "tenantId" | "customerId" | "customerName" | "customerPhone" | "address" | "origin" | "clientId" | "status" | "subtotal" | "deliveryFee" | "total" | "paymentMethod" | "tableLabel" | "deliveryType" | "changeFor" | "note" | "source" | "closedAt" | "cancelReason" | "canceledBy" | "createdAt" | "updatedAt", ExtArgs["result"]["order"]>
 export type OrderInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   tenant?: boolean | Prisma.TenantDefaultArgs<ExtArgs>
   customer?: boolean | Prisma.Order$customerArgs<ExtArgs>
@@ -1574,6 +1772,10 @@ export type $OrderPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs 
     total: number
     paymentMethod: $Enums.PaymentMethod | null
     tableLabel: string | null
+    deliveryType: $Enums.DeliveryType
+    changeFor: number | null
+    note: string | null
+    source: string | null
     closedAt: Date | null
     cancelReason: string | null
     canceledBy: $Enums.CanceledBy | null
@@ -2020,6 +2222,10 @@ export interface OrderFieldRefs {
   readonly total: Prisma.FieldRef<"Order", 'Int'>
   readonly paymentMethod: Prisma.FieldRef<"Order", 'PaymentMethod'>
   readonly tableLabel: Prisma.FieldRef<"Order", 'String'>
+  readonly deliveryType: Prisma.FieldRef<"Order", 'DeliveryType'>
+  readonly changeFor: Prisma.FieldRef<"Order", 'Int'>
+  readonly note: Prisma.FieldRef<"Order", 'String'>
+  readonly source: Prisma.FieldRef<"Order", 'String'>
   readonly closedAt: Prisma.FieldRef<"Order", 'DateTime'>
   readonly cancelReason: Prisma.FieldRef<"Order", 'String'>
   readonly canceledBy: Prisma.FieldRef<"Order", 'CanceledBy'>

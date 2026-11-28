@@ -38,6 +38,7 @@ import { CreateCategoryCrustController } from "./controllers/category/CreateCate
 import { UpdateCategoryCrustController } from "./controllers/category/UpdateCategoryCrustController.js";
 import { DeleteCategoryCrustController } from "./controllers/category/DeleteCategoryCrustController.js";
 import { CreateOrderController } from "./controllers/order/CreateOrderController.js";
+import { CreateManualOrderController } from "./controllers/order/CreateManualOrderController.js";
 import { ListOrdersController } from "./controllers/order/ListOrdersController.js";
 import { GetOrdersSummaryController } from "./controllers/order/GetOrdersSummaryController.js";
 import { GetOrderDetailController } from "./controllers/order/GetOrderDetailController.js";
@@ -116,7 +117,8 @@ import {
     getOrdersSummarySchema,
     getOrderDetailSchema,
     updateOrderStatusSchema,
-    createOrderPushSubscriptionSchema
+    createOrderPushSubscriptionSchema,
+    createManualOrderSchema
 } from "./schemas/orderSchema.js";
 import {
     createPosSaleSchema,
@@ -261,6 +263,7 @@ router.post("/products/:id/extras", authenticate, requireTenant, requireActiveSu
 router.put("/products/:id/extras/:extraId", authenticate, requireTenant, requireActiveSubscription, authorize("store_owner"), validateSchema(updateProductExtraSchema), new UpdateProductExtraController().handle);
 router.delete("/products/:id/extras/:extraId", authenticate, requireTenant, requireActiveSubscription, authorize("store_owner"), validateSchema(deleteProductExtraSchema), new DeleteProductExtraController().handle);
 
+router.post("/orders/manual", authenticate, requireTenant, requireActiveSubscription, authorize("store_owner", "store_staff"), validateSchema(createManualOrderSchema), new CreateManualOrderController().handle);
 router.get("/orders", authenticate, requireTenant, requireActiveSubscription, validateSchema(listOrdersSchema), new ListOrdersController().handle);
 router.get("/orders/summary", authenticate, requireTenant, requireActiveSubscription, validateSchema(getOrdersSummarySchema), new GetOrdersSummaryController().handle);
 router.get("/orders/:id", authenticate, requireTenant, requireActiveSubscription, validateSchema(getOrderDetailSchema), new GetOrderDetailController().handle);
