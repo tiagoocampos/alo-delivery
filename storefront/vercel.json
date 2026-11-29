@@ -11,7 +11,7 @@
       "headers": [
         {
           "key": "Content-Security-Policy",
-          "value": "frame-ancestors 'self' https://alo-delivery-website.vercel.app http://localhost:3000"
+          "value": "frame-ancestors 'self' https://alo-delivery-website.vercel.app https://site.alo-delivery.com.br http://localhost:3000"
         }
       ]
     }
