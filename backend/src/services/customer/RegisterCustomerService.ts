@@ -3,6 +3,7 @@ import jwt from "jsonwebtoken";
 import { TenantNotFoundError } from "../../errors/tenant/TenantErrors.js";
 import { CustomerAlreadyExistsError } from "../../errors/customer/CustomerErrors.js";
 import prismaClient from "../../prisma/index.js";
+import { assertNotDemoTenant } from "../../utils/demoTenant.js";
 
 interface RegisterCustomerServiceProps {
     slug: string;
@@ -17,12 +18,14 @@ class RegisterCustomerService {
 
         const tenant = await prismaClient.tenant.findUnique({
             where: { slug },
-            select: { id: true }
+            select: { id: true, isDemo: true }
         });
 
         if (!tenant) {
             throw new TenantNotFoundError();
         }
+
+        assertNotDemoTenant(tenant);
 
         // Conta é por loja, igual ao LoyaltyPoint: a mesma pessoa pode ter
         // uma conta em cada tenant, nunca uma conta global da plataforma.

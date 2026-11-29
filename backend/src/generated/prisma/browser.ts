@@ -122,3 +122,8 @@ export type CustomerFavorite = Prisma.CustomerFavoriteModel
  * 
  */
 export type Address = Prisma.AddressModel
+/**
+ * Model Lead
+ * 
+ */
+export type Lead = Prisma.LeadModel

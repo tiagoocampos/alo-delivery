@@ -71,7 +71,8 @@ export const ModelName = {
   LoyaltyPoint: 'LoyaltyPoint',
   Customer: 'Customer',
   CustomerFavorite: 'CustomerFavorite',
-  Address: 'Address'
+  Address: 'Address',
+  Lead: 'Lead'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -97,6 +98,7 @@ export const TenantScalarFieldEnum = {
   phone: 'phone',
   deliveryFee: 'deliveryFee',
   isActive: 'isActive',
+  isDemo: 'isDemo',
   logoUrl: 'logoUrl',
   bannerUrl: 'bannerUrl',
   faviconUrl: 'faviconUrl',
@@ -371,6 +373,19 @@ export const AddressScalarFieldEnum = {
 } as const
 
 export type AddressScalarFieldEnum = (typeof AddressScalarFieldEnum)[keyof typeof AddressScalarFieldEnum]
+
+
+export const LeadScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  businessName: 'businessName',
+  whatsapp: 'whatsapp',
+  businessType: 'businessType',
+  source: 'source',
+  createdAt: 'createdAt'
+} as const
+
+export type LeadScalarFieldEnum = (typeof LeadScalarFieldEnum)[keyof typeof LeadScalarFieldEnum]
 
 
 export const SortOrder = {

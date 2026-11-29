@@ -24,6 +24,7 @@ async function resolveTenantOrThrow({ slug }: ResolveTenantOrThrowProps) {
             phone: true,
             deliveryFee: true,
             isActive: true,
+            isDemo: true,
             logoUrl: true,
             bannerUrl: true,
             faviconUrl: true,

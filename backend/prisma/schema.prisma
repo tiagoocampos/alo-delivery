@@ -81,6 +81,8 @@ model Tenant {
   phone             String?
   deliveryFee       Int      @default(0) @map("delivery_fee") // centavos
   isActive          Boolean  @default(true) @map("is_active")
+  // Loja de demonstração (iframe da landing): navega e monta pedido, mas nada é gravado.
+  isDemo            Boolean  @default(false) @map("is_demo")
   logoUrl           String?  @map("logo_url")
   bannerUrl         String?  @map("banner_url")
   faviconUrl        String?  @map("favicon_url")
@@ -540,4 +542,22 @@ model Address {
 
   @@index([customerId])
   @@map("addresses")
+}
+
+// =========================================================
+// LEAD — interessados vindos do formulário "Quero conhecer" da landing
+// =========================================================
+
+model Lead {
+  id           String   @id @default(uuid())
+  name         String
+  businessName String   @map("business_name")
+  whatsapp     String // só dígitos (utils/phone.ts)
+  businessType String   @map("business_type")
+  source       String   @default("landing")
+  createdAt    DateTime @default(now()) @map("created_at")
+
+  @@index([createdAt])
+  @@index([whatsapp, createdAt])
+  @@map("leads")
 }

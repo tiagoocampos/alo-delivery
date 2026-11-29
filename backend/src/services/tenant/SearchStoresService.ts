@@ -29,6 +29,7 @@ class SearchStoresService {
             FROM tenants t
             LEFT JOIN subscriptions s ON s.tenant_id = t.id
             WHERE t.is_active = true
+              AND t.is_demo = false -- loja de demonstração só aparece no iframe da landing
               AND (s.status IS NULL OR s.status != 'canceled')
               AND immutable_unaccent(lower(t.name)) LIKE '%' || immutable_unaccent(lower(${term})) || '%'
             ORDER BY

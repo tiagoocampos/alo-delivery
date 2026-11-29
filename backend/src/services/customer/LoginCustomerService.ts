@@ -3,6 +3,7 @@ import jwt from "jsonwebtoken";
 import { TenantNotFoundError } from "../../errors/tenant/TenantErrors.js";
 import { CustomerNotFoundError } from "../../errors/customer/CustomerErrors.js";
 import prismaClient from "../../prisma/index.js";
+import { assertNotDemoTenant } from "../../utils/demoTenant.js";
 
 interface LoginCustomerServiceProps {
     slug: string;
@@ -15,12 +16,14 @@ class LoginCustomerService {
 
         const tenant = await prismaClient.tenant.findUnique({
             where: { slug },
-            select: { id: true }
+            select: { id: true, isDemo: true }
         });
 
         if (!tenant) {
             throw new TenantNotFoundError();
         }
+
+        assertNotDemoTenant(tenant);
 
         const customer = await prismaClient.customer.findUnique({
             where: {

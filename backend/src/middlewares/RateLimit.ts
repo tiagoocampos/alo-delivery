@@ -44,3 +44,15 @@ export const productImportRateLimiter = rateLimit({
     validate: { keyGeneratorIpFallback: false },
     message: { error: "Você já importou muitos cardápios nesta hora. Tente novamente mais tarde." }
 });
+
+// Leads da landing: chegam sempre do mesmo IP (o servidor da landing), então
+// o limite é por WhatsApp normalizado, não por IP.
+export const leadRateLimiter = rateLimit({
+    windowMs: 60 * 60 * 1000,
+    limit: 10,
+    standardHeaders: true,
+    legacyHeaders: false,
+    keyGenerator: (req) => `lead:${String(req.body?.whatsapp ?? "").replace(/\D/g, "") || "sem-whatsapp"}`,
+    validate: { keyGeneratorIpFallback: false },
+    message: { error: "Muitos envios com este WhatsApp. Tente novamente mais tarde." }
+});

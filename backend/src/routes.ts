@@ -10,7 +10,7 @@ import { requireActiveSubscription } from "./middlewares/RequireActiveSubscripti
 import { authorize } from "./middlewares/Authorize.js";
 import { authenticateCustomer } from "./middlewares/AuthenticateCustomer.js";
 import { optionalAuthenticateCustomer } from "./middlewares/OptionalAuthenticateCustomer.js";
-import { authRateLimiter, customerAccountRateLimiter, productImportRateLimiter, publicOrderRateLimiter, storeSearchRateLimiter } from "./middlewares/RateLimit.js";
+import { authRateLimiter, customerAccountRateLimiter, productImportRateLimiter, leadRateLimiter, publicOrderRateLimiter, storeSearchRateLimiter } from "./middlewares/RateLimit.js";
 
 import { RegisterTenantController } from "./controllers/tenant/RegisterTenantController.js";
 import { LoginTenantController } from "./controllers/tenant/LoginTenantController.js";
@@ -86,6 +86,10 @@ import { UpdatePlatformExpenseController } from "./controllers/admin/UpdatePlatf
 import { DeletePlatformExpenseController } from "./controllers/admin/DeletePlatformExpenseController.js";
 import { GetAdminRevenueController } from "./controllers/admin/GetAdminRevenueController.js";
 import { GetAdminSummaryController } from "./controllers/admin/GetAdminSummaryController.js";
+import { CreateLeadController } from "./controllers/lead/CreateLeadController.js";
+import { ListLeadsController } from "./controllers/lead/ListLeadsController.js";
+import { requireLandingKey } from "./middlewares/RequireLandingKey.js";
+import { createLeadSchema, listLeadsSchema } from "./schemas/leadSchema.js";
 
 import { tenantSchema, getTenantSchema, getStoreMenuSchema, updateMyTenantSchema, searchStoresSchema } from "./schemas/tenantSchema.js";
 import { loginSchema } from "./schemas/loginShema.js";
@@ -311,5 +315,12 @@ router.delete("/admin/expenses/:id", authenticate, authorize("platform_admin"), 
 
 router.get("/admin/revenue", authenticate, authorize("platform_admin"), validateSchema(getAdminRevenueSchema), new GetAdminRevenueController().handle);
 router.get("/admin/summary", authenticate, authorize("platform_admin"), new GetAdminSummaryController().handle);
+router.get("/admin/leads", authenticate, authorize("platform_admin"), validateSchema(listLeadsSchema), new ListLeadsController().handle);
+
+/* ---------------------------------------------------------------------------
+ * Leads da landing — chamado pelo servidor da landing (segredo x-landing-key),
+ * nunca pelo navegador.
+ * ------------------------------------------------------------------------ */
+router.post("/public/leads", requireLandingKey, leadRateLimiter, validateSchema(createLeadSchema), new CreateLeadController().handle);
 
 export { router };

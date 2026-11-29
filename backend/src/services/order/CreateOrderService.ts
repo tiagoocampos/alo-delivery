@@ -1,5 +1,6 @@
 import { TenantInactiveError } from "../../errors/tenant/TenantErrors.js";
 import { resolveTenantOrThrow } from "../tenant/resolveTenantOrThrow.js";
+import { assertNotDemoTenant } from "../../utils/demoTenant.js";
 import {
     InvalidCategoryCrustError,
     InvalidCategorySizeError,
@@ -57,6 +58,8 @@ class CreateOrderService {
         if (!tenant.isActive) {
             throw new TenantInactiveError();
         }
+
+        assertNotDemoTenant(tenant);
 
         // Pedido público aceita tanto convidado (sem customerAuth) quanto
         // cliente logado — mas nunca vincula o pedido a um cliente de outro

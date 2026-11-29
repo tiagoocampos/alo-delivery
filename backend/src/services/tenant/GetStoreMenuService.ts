@@ -109,7 +109,8 @@ class GetStoreMenuService {
                 pixKey: tenant.pixKey,
                 minimumOrderValue: tenant.minimumOrderValue,
                 businessHours: tenant.businessHours,
-                effectivePlan: tenant.effectivePlan
+                effectivePlan: tenant.effectivePlan,
+                isDemo: tenant.isDemo
             },
             categories: visibleCategories
         };

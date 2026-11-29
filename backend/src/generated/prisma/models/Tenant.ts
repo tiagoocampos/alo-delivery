@@ -43,6 +43,7 @@ export type TenantMinAggregateOutputType = {
   phone: string | null
   deliveryFee: number | null
   isActive: boolean | null
+  isDemo: boolean | null
   logoUrl: string | null
   bannerUrl: string | null
   faviconUrl: string | null
@@ -62,6 +63,7 @@ export type TenantMaxAggregateOutputType = {
   phone: string | null
   deliveryFee: number | null
   isActive: boolean | null
+  isDemo: boolean | null
   logoUrl: string | null
   bannerUrl: string | null
   faviconUrl: string | null
@@ -81,6 +83,7 @@ export type TenantCountAggregateOutputType = {
   phone: number
   deliveryFee: number
   isActive: number
+  isDemo: number
   logoUrl: number
   bannerUrl: number
   faviconUrl: number
@@ -113,6 +116,7 @@ export type TenantMinAggregateInputType = {
   phone?: true
   deliveryFee?: true
   isActive?: true
+  isDemo?: true
   logoUrl?: true
   bannerUrl?: true
   faviconUrl?: true
@@ -132,6 +136,7 @@ export type TenantMaxAggregateInputType = {
   phone?: true
   deliveryFee?: true
   isActive?: true
+  isDemo?: true
   logoUrl?: true
   bannerUrl?: true
   faviconUrl?: true
@@ -151,6 +156,7 @@ export type TenantCountAggregateInputType = {
   phone?: true
   deliveryFee?: true
   isActive?: true
+  isDemo?: true
   logoUrl?: true
   bannerUrl?: true
   faviconUrl?: true
@@ -258,6 +264,7 @@ export type TenantGroupByOutputType = {
   phone: string | null
   deliveryFee: number
   isActive: boolean
+  isDemo: boolean
   logoUrl: string | null
   bannerUrl: string | null
   faviconUrl: string | null
@@ -301,6 +308,7 @@ export type TenantWhereInput = {
   phone?: Prisma.StringNullableFilter<"Tenant"> | string | null
   deliveryFee?: Prisma.IntFilter<"Tenant"> | number
   isActive?: Prisma.BoolFilter<"Tenant"> | boolean
+  isDemo?: Prisma.BoolFilter<"Tenant"> | boolean
   logoUrl?: Prisma.StringNullableFilter<"Tenant"> | string | null
   bannerUrl?: Prisma.StringNullableFilter<"Tenant"> | string | null
   faviconUrl?: Prisma.StringNullableFilter<"Tenant"> | string | null
@@ -329,6 +337,7 @@ export type TenantOrderByWithRelationInput = {
   phone?: Prisma.SortOrderInput | Prisma.SortOrder
   deliveryFee?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
+  isDemo?: Prisma.SortOrder
   logoUrl?: Prisma.SortOrderInput | Prisma.SortOrder
   bannerUrl?: Prisma.SortOrderInput | Prisma.SortOrder
   faviconUrl?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -360,6 +369,7 @@ export type TenantWhereUniqueInput = Prisma.AtLeast<{
   phone?: Prisma.StringNullableFilter<"Tenant"> | string | null
   deliveryFee?: Prisma.IntFilter<"Tenant"> | number
   isActive?: Prisma.BoolFilter<"Tenant"> | boolean
+  isDemo?: Prisma.BoolFilter<"Tenant"> | boolean
   logoUrl?: Prisma.StringNullableFilter<"Tenant"> | string | null
   bannerUrl?: Prisma.StringNullableFilter<"Tenant"> | string | null
   faviconUrl?: Prisma.StringNullableFilter<"Tenant"> | string | null
@@ -388,6 +398,7 @@ export type TenantOrderByWithAggregationInput = {
   phone?: Prisma.SortOrderInput | Prisma.SortOrder
   deliveryFee?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
+  isDemo?: Prisma.SortOrder
   logoUrl?: Prisma.SortOrderInput | Prisma.SortOrder
   bannerUrl?: Prisma.SortOrderInput | Prisma.SortOrder
   faviconUrl?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -416,6 +427,7 @@ export type TenantScalarWhereWithAggregatesInput = {
   phone?: Prisma.StringNullableWithAggregatesFilter<"Tenant"> | string | null
   deliveryFee?: Prisma.IntWithAggregatesFilter<"Tenant"> | number
   isActive?: Prisma.BoolWithAggregatesFilter<"Tenant"> | boolean
+  isDemo?: Prisma.BoolWithAggregatesFilter<"Tenant"> | boolean
   logoUrl?: Prisma.StringNullableWithAggregatesFilter<"Tenant"> | string | null
   bannerUrl?: Prisma.StringNullableWithAggregatesFilter<"Tenant"> | string | null
   faviconUrl?: Prisma.StringNullableWithAggregatesFilter<"Tenant"> | string | null
@@ -436,6 +448,7 @@ export type TenantCreateInput = {
   phone?: string | null
   deliveryFee?: number
   isActive?: boolean
+  isDemo?: boolean
   logoUrl?: string | null
   bannerUrl?: string | null
   faviconUrl?: string | null
@@ -464,6 +477,7 @@ export type TenantUncheckedCreateInput = {
   phone?: string | null
   deliveryFee?: number
   isActive?: boolean
+  isDemo?: boolean
   logoUrl?: string | null
   bannerUrl?: string | null
   faviconUrl?: string | null
@@ -492,6 +506,7 @@ export type TenantUpdateInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   deliveryFee?: Prisma.IntFieldUpdateOperationsInput | number
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isDemo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bannerUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   faviconUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -520,6 +535,7 @@ export type TenantUncheckedUpdateInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   deliveryFee?: Prisma.IntFieldUpdateOperationsInput | number
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isDemo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bannerUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   faviconUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -548,6 +564,7 @@ export type TenantCreateManyInput = {
   phone?: string | null
   deliveryFee?: number
   isActive?: boolean
+  isDemo?: boolean
   logoUrl?: string | null
   bannerUrl?: string | null
   faviconUrl?: string | null
@@ -568,6 +585,7 @@ export type TenantUpdateManyMutationInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   deliveryFee?: Prisma.IntFieldUpdateOperationsInput | number
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isDemo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bannerUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   faviconUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -588,6 +606,7 @@ export type TenantUncheckedUpdateManyInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   deliveryFee?: Prisma.IntFieldUpdateOperationsInput | number
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isDemo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bannerUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   faviconUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -608,6 +627,7 @@ export type TenantCountOrderByAggregateInput = {
   phone?: Prisma.SortOrder
   deliveryFee?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
+  isDemo?: Prisma.SortOrder
   logoUrl?: Prisma.SortOrder
   bannerUrl?: Prisma.SortOrder
   faviconUrl?: Prisma.SortOrder
@@ -633,6 +653,7 @@ export type TenantMaxOrderByAggregateInput = {
   phone?: Prisma.SortOrder
   deliveryFee?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
+  isDemo?: Prisma.SortOrder
   logoUrl?: Prisma.SortOrder
   bannerUrl?: Prisma.SortOrder
   faviconUrl?: Prisma.SortOrder
@@ -652,6 +673,7 @@ export type TenantMinOrderByAggregateInput = {
   phone?: Prisma.SortOrder
   deliveryFee?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
+  isDemo?: Prisma.SortOrder
   logoUrl?: Prisma.SortOrder
   bannerUrl?: Prisma.SortOrder
   faviconUrl?: Prisma.SortOrder
@@ -824,6 +846,7 @@ export type TenantCreateWithoutSubscriptionInput = {
   phone?: string | null
   deliveryFee?: number
   isActive?: boolean
+  isDemo?: boolean
   logoUrl?: string | null
   bannerUrl?: string | null
   faviconUrl?: string | null
@@ -851,6 +874,7 @@ export type TenantUncheckedCreateWithoutSubscriptionInput = {
   phone?: string | null
   deliveryFee?: number
   isActive?: boolean
+  isDemo?: boolean
   logoUrl?: string | null
   bannerUrl?: string | null
   faviconUrl?: string | null
@@ -894,6 +918,7 @@ export type TenantUpdateWithoutSubscriptionInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   deliveryFee?: Prisma.IntFieldUpdateOperationsInput | number
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isDemo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bannerUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   faviconUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -921,6 +946,7 @@ export type TenantUncheckedUpdateWithoutSubscriptionInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   deliveryFee?: Prisma.IntFieldUpdateOperationsInput | number
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isDemo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bannerUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   faviconUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -948,6 +974,7 @@ export type TenantCreateWithoutPaymentsInput = {
   phone?: string | null
   deliveryFee?: number
   isActive?: boolean
+  isDemo?: boolean
   logoUrl?: string | null
   bannerUrl?: string | null
   faviconUrl?: string | null
@@ -975,6 +1002,7 @@ export type TenantUncheckedCreateWithoutPaymentsInput = {
   phone?: string | null
   deliveryFee?: number
   isActive?: boolean
+  isDemo?: boolean
   logoUrl?: string | null
   bannerUrl?: string | null
   faviconUrl?: string | null
@@ -1018,6 +1046,7 @@ export type TenantUpdateWithoutPaymentsInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   deliveryFee?: Prisma.IntFieldUpdateOperationsInput | number
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isDemo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bannerUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   faviconUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1045,6 +1074,7 @@ export type TenantUncheckedUpdateWithoutPaymentsInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   deliveryFee?: Prisma.IntFieldUpdateOperationsInput | number
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isDemo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bannerUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   faviconUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1072,6 +1102,7 @@ export type TenantCreateWithoutUsersInput = {
   phone?: string | null
   deliveryFee?: number
   isActive?: boolean
+  isDemo?: boolean
   logoUrl?: string | null
   bannerUrl?: string | null
   faviconUrl?: string | null
@@ -1099,6 +1130,7 @@ export type TenantUncheckedCreateWithoutUsersInput = {
   phone?: string | null
   deliveryFee?: number
   isActive?: boolean
+  isDemo?: boolean
   logoUrl?: string | null
   bannerUrl?: string | null
   faviconUrl?: string | null
@@ -1142,6 +1174,7 @@ export type TenantUpdateWithoutUsersInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   deliveryFee?: Prisma.IntFieldUpdateOperationsInput | number
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isDemo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bannerUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   faviconUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1169,6 +1202,7 @@ export type TenantUncheckedUpdateWithoutUsersInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   deliveryFee?: Prisma.IntFieldUpdateOperationsInput | number
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isDemo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bannerUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   faviconUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1196,6 +1230,7 @@ export type TenantCreateWithoutCategoriesInput = {
   phone?: string | null
   deliveryFee?: number
   isActive?: boolean
+  isDemo?: boolean
   logoUrl?: string | null
   bannerUrl?: string | null
   faviconUrl?: string | null
@@ -1223,6 +1258,7 @@ export type TenantUncheckedCreateWithoutCategoriesInput = {
   phone?: string | null
   deliveryFee?: number
   isActive?: boolean
+  isDemo?: boolean
   logoUrl?: string | null
   bannerUrl?: string | null
   faviconUrl?: string | null
@@ -1266,6 +1302,7 @@ export type TenantUpdateWithoutCategoriesInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   deliveryFee?: Prisma.IntFieldUpdateOperationsInput | number
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isDemo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bannerUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   faviconUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1293,6 +1330,7 @@ export type TenantUncheckedUpdateWithoutCategoriesInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   deliveryFee?: Prisma.IntFieldUpdateOperationsInput | number
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isDemo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bannerUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   faviconUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1320,6 +1358,7 @@ export type TenantCreateWithoutProductsInput = {
   phone?: string | null
   deliveryFee?: number
   isActive?: boolean
+  isDemo?: boolean
   logoUrl?: string | null
   bannerUrl?: string | null
   faviconUrl?: string | null
@@ -1347,6 +1386,7 @@ export type TenantUncheckedCreateWithoutProductsInput = {
   phone?: string | null
   deliveryFee?: number
   isActive?: boolean
+  isDemo?: boolean
   logoUrl?: string | null
   bannerUrl?: string | null
   faviconUrl?: string | null
@@ -1390,6 +1430,7 @@ export type TenantUpdateWithoutProductsInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   deliveryFee?: Prisma.IntFieldUpdateOperationsInput | number
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isDemo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bannerUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   faviconUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1417,6 +1458,7 @@ export type TenantUncheckedUpdateWithoutProductsInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   deliveryFee?: Prisma.IntFieldUpdateOperationsInput | number
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isDemo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bannerUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   faviconUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1444,6 +1486,7 @@ export type TenantCreateWithoutOrdersInput = {
   phone?: string | null
   deliveryFee?: number
   isActive?: boolean
+  isDemo?: boolean
   logoUrl?: string | null
   bannerUrl?: string | null
   faviconUrl?: string | null
@@ -1471,6 +1514,7 @@ export type TenantUncheckedCreateWithoutOrdersInput = {
   phone?: string | null
   deliveryFee?: number
   isActive?: boolean
+  isDemo?: boolean
   logoUrl?: string | null
   bannerUrl?: string | null
   faviconUrl?: string | null
@@ -1514,6 +1558,7 @@ export type TenantUpdateWithoutOrdersInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   deliveryFee?: Prisma.IntFieldUpdateOperationsInput | number
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isDemo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bannerUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   faviconUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1541,6 +1586,7 @@ export type TenantUncheckedUpdateWithoutOrdersInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   deliveryFee?: Prisma.IntFieldUpdateOperationsInput | number
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isDemo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bannerUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   faviconUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1568,6 +1614,7 @@ export type TenantCreateWithoutLoyaltyPointsInput = {
   phone?: string | null
   deliveryFee?: number
   isActive?: boolean
+  isDemo?: boolean
   logoUrl?: string | null
   bannerUrl?: string | null
   faviconUrl?: string | null
@@ -1595,6 +1642,7 @@ export type TenantUncheckedCreateWithoutLoyaltyPointsInput = {
   phone?: string | null
   deliveryFee?: number
   isActive?: boolean
+  isDemo?: boolean
   logoUrl?: string | null
   bannerUrl?: string | null
   faviconUrl?: string | null
@@ -1638,6 +1686,7 @@ export type TenantUpdateWithoutLoyaltyPointsInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   deliveryFee?: Prisma.IntFieldUpdateOperationsInput | number
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isDemo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bannerUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   faviconUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1665,6 +1714,7 @@ export type TenantUncheckedUpdateWithoutLoyaltyPointsInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   deliveryFee?: Prisma.IntFieldUpdateOperationsInput | number
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isDemo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bannerUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   faviconUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1692,6 +1742,7 @@ export type TenantCreateWithoutCustomersInput = {
   phone?: string | null
   deliveryFee?: number
   isActive?: boolean
+  isDemo?: boolean
   logoUrl?: string | null
   bannerUrl?: string | null
   faviconUrl?: string | null
@@ -1719,6 +1770,7 @@ export type TenantUncheckedCreateWithoutCustomersInput = {
   phone?: string | null
   deliveryFee?: number
   isActive?: boolean
+  isDemo?: boolean
   logoUrl?: string | null
   bannerUrl?: string | null
   faviconUrl?: string | null
@@ -1762,6 +1814,7 @@ export type TenantUpdateWithoutCustomersInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   deliveryFee?: Prisma.IntFieldUpdateOperationsInput | number
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isDemo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bannerUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   faviconUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1789,6 +1842,7 @@ export type TenantUncheckedUpdateWithoutCustomersInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   deliveryFee?: Prisma.IntFieldUpdateOperationsInput | number
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isDemo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bannerUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   faviconUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1901,6 +1955,7 @@ export type TenantSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   phone?: boolean
   deliveryFee?: boolean
   isActive?: boolean
+  isDemo?: boolean
   logoUrl?: boolean
   bannerUrl?: boolean
   faviconUrl?: boolean
@@ -1930,6 +1985,7 @@ export type TenantSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extens
   phone?: boolean
   deliveryFee?: boolean
   isActive?: boolean
+  isDemo?: boolean
   logoUrl?: boolean
   bannerUrl?: boolean
   faviconUrl?: boolean
@@ -1950,6 +2006,7 @@ export type TenantSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extens
   phone?: boolean
   deliveryFee?: boolean
   isActive?: boolean
+  isDemo?: boolean
   logoUrl?: boolean
   bannerUrl?: boolean
   faviconUrl?: boolean
@@ -1970,6 +2027,7 @@ export type TenantSelectScalar = {
   phone?: boolean
   deliveryFee?: boolean
   isActive?: boolean
+  isDemo?: boolean
   logoUrl?: boolean
   bannerUrl?: boolean
   faviconUrl?: boolean
@@ -1983,7 +2041,7 @@ export type TenantSelectScalar = {
   updatedAt?: boolean
 }
 
-export type TenantOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "slug" | "phone" | "deliveryFee" | "isActive" | "logoUrl" | "bannerUrl" | "faviconUrl" | "description" | "address" | "instagramUrl" | "pixKey" | "minimumOrderValue" | "businessHours" | "createdAt" | "updatedAt", ExtArgs["result"]["tenant"]>
+export type TenantOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "slug" | "phone" | "deliveryFee" | "isActive" | "isDemo" | "logoUrl" | "bannerUrl" | "faviconUrl" | "description" | "address" | "instagramUrl" | "pixKey" | "minimumOrderValue" | "businessHours" | "createdAt" | "updatedAt", ExtArgs["result"]["tenant"]>
 export type TenantInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   users?: boolean | Prisma.Tenant$usersArgs<ExtArgs>
   categories?: boolean | Prisma.Tenant$categoriesArgs<ExtArgs>
@@ -2017,6 +2075,7 @@ export type $TenantPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs
     phone: string | null
     deliveryFee: number
     isActive: boolean
+    isDemo: boolean
     logoUrl: string | null
     bannerUrl: string | null
     faviconUrl: string | null
@@ -2465,6 +2524,7 @@ export interface TenantFieldRefs {
   readonly phone: Prisma.FieldRef<"Tenant", 'String'>
   readonly deliveryFee: Prisma.FieldRef<"Tenant", 'Int'>
   readonly isActive: Prisma.FieldRef<"Tenant", 'Boolean'>
+  readonly isDemo: Prisma.FieldRef<"Tenant", 'Boolean'>
   readonly logoUrl: Prisma.FieldRef<"Tenant", 'String'>
   readonly bannerUrl: Prisma.FieldRef<"Tenant", 'String'>
   readonly faviconUrl: Prisma.FieldRef<"Tenant", 'String'>

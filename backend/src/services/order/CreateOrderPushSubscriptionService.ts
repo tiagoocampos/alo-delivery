@@ -1,6 +1,7 @@
 import { TenantNotFoundError } from "../../errors/tenant/TenantErrors.js";
 import { OrderNotFoundError } from "../../errors/order/OrderErrors.js";
 import prismaClient from "../../prisma/index.js";
+import { assertNotDemoTenant } from "../../utils/demoTenant.js";
 
 interface CreateOrderPushSubscriptionServiceProps {
     slug: string;
@@ -15,12 +16,14 @@ class CreateOrderPushSubscriptionService {
 
         const tenant = await prismaClient.tenant.findUnique({
             where: { slug },
-            select: { id: true }
+            select: { id: true, isDemo: true }
         });
 
         if (!tenant) {
             throw new TenantNotFoundError();
         }
+
+        assertNotDemoTenant(tenant);
 
         // Inscrição vinculada ao pedido, não a uma conta — funciona pra
         // pedido de convidado também. Só confirma que o pedido é dessa loja.
