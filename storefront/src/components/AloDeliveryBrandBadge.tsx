@@ -1,4 +1,5 @@
 import { cn } from "@/lib/utils"
+import { useDemoMode } from "@/hooks/useDemoMode"
 
 const ALO_DELIVERY_LANDING_URL = import.meta.env.VITE_ALO_DELIVERY_LANDING_URL
 
@@ -14,11 +15,14 @@ interface AloDeliveryBrandBadgeProps {
 // nova aba. Usado tanto no rodapé do menu (completo) quanto em destaque perto
 // do topo (básico) — um componente único pra não duplicar a lógica do link.
 export function AloDeliveryBrandBadge({ size = "sm", className }: AloDeliveryBrandBadgeProps) {
+  // Na demo (iframe da landing), abre a landing na janela toda, não dentro do iframe.
+  const target = useDemoMode() ? "_top" : "_blank"
+
   if (size === "lg") {
     return (
       <a
         href={ALO_DELIVERY_LANDING_URL}
-        target="_blank"
+        target={target}
         rel="noreferrer"
         className={cn(
           "flex items-center gap-2.5 rounded-xl bg-brand-foreground/10 px-3 py-2.5 transition-colors hover:bg-brand-foreground/15",
@@ -37,7 +41,7 @@ export function AloDeliveryBrandBadge({ size = "sm", className }: AloDeliveryBra
   return (
     <a
       href={ALO_DELIVERY_LANDING_URL}
-      target="_blank"
+      target={target}
       rel="noreferrer"
       className={cn(
         "flex items-center justify-center gap-1.5 text-[11px] text-brand-foreground/50 transition-colors hover:text-brand-foreground/70",

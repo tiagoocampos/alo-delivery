@@ -12,6 +12,8 @@ export interface CustomerTourContext {
   isAuthenticated: boolean
   canInstall: boolean
   pushSupported: boolean
+  // Loja de demonstração: sem conta, sem instalar, sem avisos.
+  demo?: boolean
 }
 
 export type IllustrationId = "montar" | "finalizar" | "acompanhar"
@@ -44,7 +46,7 @@ function productCardTarget(): (Element | null)[] {
 }
 
 export function buildCustomerSteps(ctx: CustomerTourContext): CustomerTourStep[] {
-  const { tenant, categories, isBasico, isAuthenticated, canInstall, pushSupported } = ctx
+  const { tenant, categories, isBasico, isAuthenticated, canInstall, pushSupported, demo = false } = ctx
   const products = regularProducts(categories)
   const hasCustomizable = products.some(isCustomizable)
   const hasAddable = products.some((product) => !isCustomizable(product))
@@ -132,7 +134,7 @@ export function buildCustomerSteps(ctx: CustomerTourContext): CustomerTourStep[]
 
   const tips = [
     products.length > 0 ? "Toque no **coração** dos produtos para favoritar e achar de novo mais rápido." : "",
-    !isAuthenticated ? "Crie uma **conta** para guardar seus endereços e ver seus pedidos." : "",
+    !isAuthenticated && !demo ? "Crie uma **conta** para guardar seus endereços e ver seus pedidos." : "",
     !isBasico ? "Cada pedido entregue soma pontos no **programa de fidelidade** da loja (veja no menu)." : "",
     canInstall && !isBasico ? "**Instale a loja** no celular como app para pedir com um toque." : "",
   ].filter(Boolean)

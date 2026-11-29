@@ -75,6 +75,8 @@ export interface Tenant {
   minimumOrderValue: number
   businessHours: BusinessHoursDay[] | null
   effectivePlan: "completo" | "basico"
+  // Loja de demonstração (landing). Respostas antigas podem não trazer.
+  isDemo?: boolean
 }
 
 export interface StoreMenu {

@@ -12,6 +12,7 @@ import { telUrl } from "@/lib/contact"
 import { useCart } from "@/hooks/useCart"
 import { useCustomerAuth } from "@/hooks/useCustomerAuth"
 import { useInstallPrompt } from "@/hooks/useInstallPrompt"
+import { useDemoMode } from "@/hooks/useDemoMode"
 import { useCustomerTour } from "@/tour/useCustomerTour"
 import type { Tenant } from "@/types"
 
@@ -43,6 +44,8 @@ export function NavMenuSheet({
   const { canInstall, promptInstall } = useInstallPrompt()
   const { totalCount } = useCart()
   const { startTour } = useCustomerTour()
+  // Demo: sem conta (login/cadastro/pedidos) e sem instalar app.
+  const demo = useDemoMode()
   const { isBasico, logoUrl } = getStoreBranding(tenant)
   const openStatus = getStoreOpenStatus(tenant.businessHours)
   const tel = telUrl(tenant.phone)
@@ -108,7 +111,7 @@ export function NavMenuSheet({
           <SheetGroup>
             <MenuRow icon={UtensilsCrossed} label="Cardápio" onClick={close} />
             <MenuRow icon={ShoppingCart} label="Meu carrinho" count={totalCount} onClick={go(onOpenCart)} />
-            {canInstall && !isBasico && <MenuRow icon={Download} label="Instalar app" onClick={() => void promptInstall()} />}
+            {canInstall && !isBasico && !demo && <MenuRow icon={Download} label="Instalar app" onClick={() => void promptInstall()} />}
             <MenuRow
               icon={CircleHelp}
               label="Como pedir?"
@@ -128,12 +131,14 @@ export function NavMenuSheet({
             <span id="menu-conta">Minha conta</span>
           </SheetSectionTitle>
           <SheetGroup>
-            <MenuRow
-              icon={isAuthenticated ? User : LogIn}
-              label={isAuthenticated ? "Minha conta" : "Entrar / Criar conta"}
-              onClick={go(onOpenAccount)}
-            />
-            {isAuthenticated && <MenuRow icon={ListOrdered} label="Meus pedidos" onClick={go(onOpenOrders)} />}
+            {!demo && (
+              <MenuRow
+                icon={isAuthenticated ? User : LogIn}
+                label={isAuthenticated ? "Minha conta" : "Entrar / Criar conta"}
+                onClick={go(onOpenAccount)}
+              />
+            )}
+            {isAuthenticated && !demo && <MenuRow icon={ListOrdered} label="Meus pedidos" onClick={go(onOpenOrders)} />}
             <MenuRow icon={Heart} label="Meus favoritos" count={favoritesCount} onClick={go(onOpenFavorites)} />
           </SheetGroup>
         </section>

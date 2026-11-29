@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } fro
 import { useCart } from "@/hooks/useCart"
 import { useCustomerAuth } from "@/hooks/useCustomerAuth"
 import { useInstallPrompt } from "@/hooks/useInstallPrompt"
+import { useDemoMode } from "@/hooks/useDemoMode"
 import { isPushSupported } from "@/lib/pushSubscription"
 import { getStoreBranding } from "@/lib/storeBranding"
 import { hasOrderedAnywhere } from "@/lib/storeMemory"
@@ -33,6 +34,8 @@ export function CustomerTourProvider({
   const { totalCount } = useCart()
   const { isAuthenticated } = useCustomerAuth()
   const { canInstall } = useInstallPrompt()
+  // Na demo o convite não aparece sozinho; "Como pedir?" continua no menu e no rodapé.
+  const demo = useDemoMode()
 
   const [steps, setSteps] = useState<CustomerTourStep[] | null>(null)
   const [index, setIndex] = useState(0)
@@ -47,6 +50,7 @@ export function CustomerTourProvider({
   // Convite só para quem nunca viu o tutorial, a loja tem o que ensinar, o
   // cliente ainda não começou a pedir e nada mais está na tela.
   const eligible =
+    !demo &&
     stored === null &&
     hasProducts &&
     !active &&
@@ -116,8 +120,9 @@ export function CustomerTourProvider({
       categories: menu.categories,
       isBasico,
       isAuthenticated,
-      canInstall,
-      pushSupported: isPushSupported() && !isBasico,
+      canInstall: canInstall && !demo,
+      pushSupported: isPushSupported() && !isBasico && !demo,
+      demo,
     })
 
     originFocus.current = document.activeElement as HTMLElement | null
@@ -128,7 +133,7 @@ export function CustomerTourProvider({
     // Os passos fazem mais sentido a partir do topo do cardápio.
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches
     window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" })
-  }, [steps, menu, isAuthenticated, canInstall])
+  }, [steps, menu, isAuthenticated, canInstall, demo])
 
   const stopTour = useCallback(
     (status: "dismissed" | "completed") => {

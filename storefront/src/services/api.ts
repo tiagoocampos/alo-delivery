@@ -10,6 +10,7 @@ declare module "axios" {
 
 interface ValidationErrorBody {
   error: string
+  code?: string
   details?: { message: string; path: string }[]
 }
 
@@ -34,7 +35,8 @@ function extractErrorMessage(error: AxiosError<ValidationErrorBody>): string {
 api.interceptors.response.use(
   (response) => response,
   (error: AxiosError<ValidationErrorBody>) => {
-    if (!error.config?.silent) toast.error(extractErrorMessage(error))
+    // "DEMO_STORE": loja de demonstração; quem chamou mostra o fluxo de demo, sem erro técnico.
+    if (!error.config?.silent && error.response?.data?.code !== "DEMO_STORE") toast.error(extractErrorMessage(error))
     return Promise.reject(error)
   }
 )

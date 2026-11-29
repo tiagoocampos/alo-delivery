@@ -11,6 +11,7 @@ export default defineConfig({
     tailwindcss(),
     VitePWA({
       registerType: "autoUpdate",
+      injectRegister: false, // registro feito em main.tsx (pulado no modo demo)
       manifest: false, // manifest controlado na mão por loja, ver StorefrontPage.tsx
       strategies: "injectManifest",
       srcDir: "src",

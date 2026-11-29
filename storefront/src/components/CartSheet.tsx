@@ -10,6 +10,9 @@ import { formatCents } from "@/lib/money"
 import { buildItemNote } from "@/lib/itemNote"
 import { useCart } from "@/hooks/useCart"
 import { useCustomerAuth } from "@/hooks/useCustomerAuth"
+import { useDemoMode } from "@/hooks/useDemoMode"
+import { isDemoStoreError } from "@/lib/demoMode"
+import type { DemoOrder } from "@/components/DemoOrderConfirmation"
 import { createOrder } from "@/services/storefront"
 import { listAddresses } from "@/services/customer"
 import type { Order } from "@/types"
@@ -22,6 +25,8 @@ interface CartSheetProps {
   minimumOrderValue: number
   pixKey: string | null
   onOrderCreated: (order: Order) => void
+  // Loja demo: o pedido não é enviado; a página mostra a tela de demonstração.
+  onDemoOrder: (order: DemoOrder) => void
 }
 
 export function CartSheet({
@@ -32,9 +37,11 @@ export function CartSheet({
   minimumOrderValue,
   pixKey,
   onOrderCreated,
+  onDemoOrder,
 }: CartSheetProps) {
   const { items, subtotal, updateQuantity, removeItem, clear } = useCart()
   const { customer, isAuthenticated } = useCustomerAuth()
+  const demo = useDemoMode()
   const remainingForMinimum = Math.max(0, minimumOrderValue - subtotal)
   const [step, setStep] = useState<"cart" | "checkout">("cart")
   const [isSubmitting, setIsSubmitting] = useState(false)
@@ -56,7 +63,20 @@ export function CartSheet({
     onOpenChange(nextOpen)
   }
 
+  const finishDemoOrder = () => {
+    onDemoOrder({ items, subtotal, deliveryFee })
+    clear()
+    setStep("cart")
+    onOpenChange(false)
+  }
+
   const handleCheckout = async (values: CheckoutFormValues) => {
+    // Demo: nada vai para o backend; só a tela de demonstração.
+    if (demo) {
+      finishDemoOrder()
+      return
+    }
+
     setIsSubmitting(true)
     try {
       const order = await createOrder(slug, {
@@ -84,8 +104,10 @@ export function CartSheet({
       setStep("cart")
       onOpenChange(false)
       onOrderCreated(order)
-    } catch {
-      // erro já tratado e exibido via toast no interceptor do axios
+    } catch (error) {
+      // Loja demo sem a flag no menu: o backend recusou com DEMO_STORE (sem toast).
+      if (isDemoStoreError(error)) finishDemoOrder()
+      // demais erros: já exibidos via toast no interceptor do axios
     } finally {
       setIsSubmitting(false)
     }

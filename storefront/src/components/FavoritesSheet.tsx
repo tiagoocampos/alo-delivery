@@ -2,6 +2,7 @@ import { Heart } from "lucide-react"
 import { SheetShell } from "@/components/shell/SheetShell"
 import { ProductCard } from "@/components/ProductCard"
 import { useCustomerAuth } from "@/hooks/useCustomerAuth"
+import { useDemoMode } from "@/hooks/useDemoMode"
 import type { Product } from "@/types"
 
 export interface FavoriteEntry {
@@ -20,6 +21,7 @@ interface FavoritesSheetProps {
 
 export function FavoritesSheet({ open, onOpenChange, entries, onSelectProduct, onOpenAccount }: FavoritesSheetProps) {
   const { isAuthenticated } = useCustomerAuth()
+  const demo = useDemoMode()
 
   return (
     <SheetShell open={open} onOpenChange={onOpenChange} title="Meus favoritos" bodyClassName="gap-4 px-4 pb-4">
@@ -49,7 +51,7 @@ export function FavoritesSheet({ open, onOpenChange, entries, onSelectProduct, o
         </ul>
       )}
 
-      {!isAuthenticated && (
+      {!isAuthenticated && !demo && (
         <div className="flex flex-col gap-2 rounded-2xl border border-border p-4 text-sm">
           <p className="text-muted-foreground">Entre na sua conta para guardar seus favoritos em qualquer aparelho.</p>
           <button

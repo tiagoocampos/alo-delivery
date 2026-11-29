@@ -19,6 +19,7 @@ import { CustomerTourOverlay } from "@/tour/CustomerTourOverlay"
 import { CartProvider } from "@/context/CartContext"
 import { CustomerAuthProvider } from "@/context/CustomerAuthContext"
 import { FavoritesProvider } from "@/context/FavoritesContext"
+import { DemoModeProvider } from "@/context/DemoModeContext"
 import { useCart } from "@/hooks/useCart"
 import { useFavorites } from "@/hooks/useFavorites"
 import { useStoreTheme } from "@/hooks/useStoreTheme"
@@ -31,6 +32,8 @@ import { applyTenantManifest } from "@/lib/pwaManifest"
 import { formatCents } from "@/lib/money"
 import { scrollToId } from "@/lib/scroll"
 import { hasOrderedBefore, markOrdered } from "@/lib/storeMemory"
+import { hasDemoParam } from "@/lib/demoMode"
+import type { DemoOrder } from "@/components/DemoOrderConfirmation"
 import {
   buildSearchPlaceholder,
   getPriceCeiling,
@@ -50,6 +53,7 @@ const AccountSheet = lazy(() => import("@/components/AccountSheet").then((m) => 
 const FavoritesSheet = lazy(() => import("@/components/FavoritesSheet").then((m) => ({ default: m.FavoritesSheet })))
 const OrdersSheet = lazy(() => import("@/components/OrdersSheet").then((m) => ({ default: m.OrdersSheet })))
 const OrderConfirmation = lazy(() => import("@/components/OrderConfirmation").then((m) => ({ default: m.OrderConfirmation })))
+const DemoOrderConfirmation = lazy(() => import("@/components/DemoOrderConfirmation").then((m) => ({ default: m.DemoOrderConfirmation })))
 
 function StorefrontContent({ slug }: { slug: string }) {
   const [menu, setMenu] = useState<StoreMenu | null>(null)
@@ -59,8 +63,11 @@ function StorefrontContent({ slug }: { slug: string }) {
   const [search, setSearch] = useState("")
   const [activeCategoryId, setActiveCategoryId] = useState<string | null>(null)
   const [quickFilter, setQuickFilter] = useState<QuickFilter>("todos")
-  // Cliente que já pediu aqui vê a apresentação da loja recolhida.
-  const [returning] = useState(() => hasOrderedBefore(slug))
+  // Modo demonstração (landing): `?demo=1` ou loja marcada como demo no backend.
+  const isDemo = hasDemoParam() || menu?.tenant.isDemo === true
+  // Cliente que já pediu aqui vê a apresentação da loja recolhida (na demo, sempre completa).
+  const [orderedBefore] = useState(() => hasOrderedBefore(slug))
+  const returning = orderedBefore && !isDemo
 
   const [selectedProduct, setSelectedProduct] = useState<{ product: Product; categoryName: string } | null>(
     null
@@ -73,6 +80,7 @@ function StorefrontContent({ slug }: { slug: string }) {
   const [ordersOpen, setOrdersOpen] = useState(false)
   const [favoritesOpen, setFavoritesOpen] = useState(false)
   const [completedOrder, setCompletedOrder] = useState<Order | null>(null)
+  const [demoOrder, setDemoOrder] = useState<DemoOrder | null>(null)
   const [installCardVisible, setInstallCardVisible] = useState(false)
 
   const { totalCount, subtotal } = useCart()
@@ -117,12 +125,18 @@ function StorefrontContent({ slug }: { slug: string }) {
   useEffect(() => {
     if (!guestHintPending) return
 
+    // Demo: sem conta, então sem convite para entrar.
+    if (isDemo) {
+      acknowledgeGuestHint()
+      return
+    }
+
     toast("Entre na sua conta para guardar seus favoritos em qualquer aparelho.", {
       duration: 6000,
       action: { label: "Entrar", onClick: () => setAccountOpen(true) },
     })
     acknowledgeGuestHint()
-  }, [guestHintPending, acknowledgeGuestHint])
+  }, [guestHintPending, acknowledgeGuestHint, isDemo])
 
   useEffect(() => {
     if (!menu?.tenant) return
@@ -149,7 +163,10 @@ function StorefrontContent({ slug }: { slug: string }) {
   }, [menu?.tenant.name])
 
   useEffect(() => {
-    if (!menu?.tenant) return
+    // Demo: sem app para instalar, o manifest dinâmico da loja não entra
+    // (e o fixo do index.html sai, para a página não ficar instalável).
+    if (isDemo) document.getElementById("pwa-manifest")?.remove()
+    if (!menu?.tenant || isDemo) return
 
     let cleanup: (() => void) | undefined
     let cancelled = false
@@ -166,7 +183,7 @@ function StorefrontContent({ slug }: { slug: string }) {
       cancelled = true
       cleanup?.()
     }
-  }, [menu?.tenant, slug, themeColor])
+  }, [menu?.tenant, slug, themeColor, isDemo])
 
   const priceCeiling = useMemo(() => (menu ? getPriceCeiling(menu.categories) : null), [menu])
 
@@ -259,6 +276,16 @@ function StorefrontContent({ slug }: { slug: string }) {
     )
   }
 
+  if (demoOrder) {
+    return (
+      <Suspense fallback={<MenuSkeleton />}>
+        <DemoModeProvider value={isDemo}>
+          <DemoOrderConfirmation order={demoOrder} onNewOrder={() => setDemoOrder(null)} />
+        </DemoModeProvider>
+      </Suspense>
+    )
+  }
+
   if (completedOrder) {
     return (
       <Suspense fallback={<MenuSkeleton />}>
@@ -273,7 +300,7 @@ function StorefrontContent({ slug }: { slug: string }) {
   }
 
   const handleOrderCreated = (order: Order) => {
-    markOrdered(slug)
+    if (!isDemo) markOrdered(slug)
     setCompletedOrder(order)
   }
 
@@ -282,6 +309,7 @@ function StorefrontContent({ slug }: { slug: string }) {
   const favoritesVisible = !filtering
 
   return (
+    <DemoModeProvider value={isDemo}>
     <CustomerTourProvider
       menu={menu}
       panelOpen={navOpen || cartOpen || loyaltyOpen || accountOpen || ordersOpen || favoritesOpen}
@@ -298,7 +326,7 @@ function StorefrontContent({ slug }: { slug: string }) {
 
       <StoreHero tenant={menu.tenant} collapsed={returning} banner={banner} onViewMenu={() => scrollToId("cardapio")} />
 
-      <InstallAppCard tenant={menu.tenant} slug={slug} onVisibleChange={setInstallCardVisible} />
+      {!isDemo && <InstallAppCard tenant={menu.tenant} slug={slug} onVisibleChange={setInstallCardVisible} />}
 
       <CustomerTourInvite />
 
@@ -360,6 +388,7 @@ function StorefrontContent({ slug }: { slug: string }) {
             minimumOrderValue={menu.tenant.minimumOrderValue}
             pixKey={menu.tenant.pixKey}
             onOrderCreated={handleOrderCreated}
+            onDemoOrder={setDemoOrder}
           />
         )}
 
@@ -402,6 +431,7 @@ function StorefrontContent({ slug }: { slug: string }) {
       <CustomerTourOverlay />
     </div>
     </CustomerTourProvider>
+    </DemoModeProvider>
   )
 }
 
