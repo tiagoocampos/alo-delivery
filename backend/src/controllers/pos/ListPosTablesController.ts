@@ -8,6 +8,11 @@ class ListPosTablesController {
             tenantId: req.auth.tenantId!
         });
 
+        // O garçom não vê valores.
+        if (req.auth.role === "store_waiter") {
+            return res.json(tables.map(({ total, ...table }) => table));
+        }
+
         return res.json(tables);
     }
 }

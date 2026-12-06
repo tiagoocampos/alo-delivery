@@ -93,6 +93,11 @@ export type OrderPushSubscription = Prisma.OrderPushSubscriptionModel
  */
 export type OrderItem = Prisma.OrderItemModel
 /**
+ * Model PosPayment
+ * 
+ */
+export type PosPayment = Prisma.PosPaymentModel
+/**
  * Model OrderItemFlavor
  * 
  */

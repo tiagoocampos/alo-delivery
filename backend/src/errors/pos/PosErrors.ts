@@ -79,3 +79,67 @@ export class PosSaleTotalTooHighError extends AppError {
         Object.setPrototypeOf(this, PosSaleTotalTooHighError.prototype);
     }
 }
+
+export class PosItemAlreadyPaidError extends AppError {
+    constructor() {
+        super("Este item já está pago. Desfaça o pagamento para alterar", 409);
+        this.name = "PosItemAlreadyPaidError";
+        Object.setPrototypeOf(this, PosItemAlreadyPaidError.prototype);
+    }
+}
+
+export class PosPaymentQuantityError extends AppError {
+    constructor() {
+        super("A quantidade a pagar é maior que a do item. Atualize a mesa e tente de novo", 422);
+        this.name = "PosPaymentQuantityError";
+        Object.setPrototypeOf(this, PosPaymentQuantityError.prototype);
+    }
+}
+
+export class PosPaymentNotFoundError extends AppError {
+    constructor() {
+        super("Pagamento não encontrado nesta mesa", 404);
+        this.name = "PosPaymentNotFoundError";
+        Object.setPrototypeOf(this, PosPaymentNotFoundError.prototype);
+    }
+}
+
+export class PosTableHasOpenItemsError extends AppError {
+    constructor() {
+        super("Há itens em aberto", 422);
+        this.name = "PosTableHasOpenItemsError";
+        Object.setPrototypeOf(this, PosTableHasOpenItemsError.prototype);
+    }
+}
+
+export class PosTableHasPaymentsError extends AppError {
+    constructor() {
+        super("A mesa tem pagamentos. Desfaça os pagamentos antes de cancelar", 422);
+        this.name = "PosTableHasPaymentsError";
+        Object.setPrototypeOf(this, PosTableHasPaymentsError.prototype);
+    }
+}
+
+export class PosRoundAlreadyClaimedError extends AppError {
+    constructor() {
+        super("Esta rodada já está sendo impressa ou já foi impressa", 409);
+        this.name = "PosRoundAlreadyClaimedError";
+        Object.setPrototypeOf(this, PosRoundAlreadyClaimedError.prototype);
+    }
+}
+
+export class PosWaiterCustomItemError extends AppError {
+    constructor() {
+        super("Item avulso só pode ser lançado no caixa", 403);
+        this.name = "PosWaiterCustomItemError";
+        Object.setPrototypeOf(this, PosWaiterCustomItemError.prototype);
+    }
+}
+
+export class PosRoundNotFoundError extends AppError {
+    constructor() {
+        super("Rodada não encontrada nesta mesa", 404);
+        this.name = "PosRoundNotFoundError";
+        Object.setPrototypeOf(this, PosRoundNotFoundError.prototype);
+    }
+}

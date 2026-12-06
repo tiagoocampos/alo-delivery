@@ -66,6 +66,7 @@ export const ModelName = {
   Order: 'Order',
   OrderPushSubscription: 'OrderPushSubscription',
   OrderItem: 'OrderItem',
+  PosPayment: 'PosPayment',
   OrderItemFlavor: 'OrderItemFlavor',
   OrderItemExtra: 'OrderItemExtra',
   LoyaltyPoint: 'LoyaltyPoint',
@@ -299,10 +300,33 @@ export const OrderItemScalarFieldEnum = {
   categoryCrustId: 'categoryCrustId',
   quantity: 'quantity',
   unitPrice: 'unitPrice',
-  note: 'note'
+  note: 'note',
+  paymentId: 'paymentId',
+  roundNumber: 'roundNumber',
+  roundClientId: 'roundClientId',
+  sentAt: 'sentAt',
+  sentByUserId: 'sentByUserId',
+  waiterName: 'waiterName',
+  printRequestedAt: 'printRequestedAt',
+  printClaimId: 'printClaimId',
+  printClaimedAt: 'printClaimedAt',
+  printedAt: 'printedAt'
 } as const
 
 export type OrderItemScalarFieldEnum = (typeof OrderItemScalarFieldEnum)[keyof typeof OrderItemScalarFieldEnum]
+
+
+export const PosPaymentScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  orderId: 'orderId',
+  paymentMethod: 'paymentMethod',
+  amount: 'amount',
+  clientId: 'clientId',
+  paidAt: 'paidAt'
+} as const
+
+export type PosPaymentScalarFieldEnum = (typeof PosPaymentScalarFieldEnum)[keyof typeof PosPaymentScalarFieldEnum]
 
 
 export const OrderItemFlavorScalarFieldEnum = {

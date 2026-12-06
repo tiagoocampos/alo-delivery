@@ -376,6 +376,7 @@ export type OrderWhereInput = {
   customer?: Prisma.XOR<Prisma.CustomerNullableScalarRelationFilter, Prisma.CustomerWhereInput> | null
   items?: Prisma.OrderItemListRelationFilter
   pushSubscriptions?: Prisma.OrderPushSubscriptionListRelationFilter
+  posPayments?: Prisma.PosPaymentListRelationFilter
 }
 
 export type OrderOrderByWithRelationInput = {
@@ -406,6 +407,7 @@ export type OrderOrderByWithRelationInput = {
   customer?: Prisma.CustomerOrderByWithRelationInput
   items?: Prisma.OrderItemOrderByRelationAggregateInput
   pushSubscriptions?: Prisma.OrderPushSubscriptionOrderByRelationAggregateInput
+  posPayments?: Prisma.PosPaymentOrderByRelationAggregateInput
 }
 
 export type OrderWhereUniqueInput = Prisma.AtLeast<{
@@ -440,6 +442,7 @@ export type OrderWhereUniqueInput = Prisma.AtLeast<{
   customer?: Prisma.XOR<Prisma.CustomerNullableScalarRelationFilter, Prisma.CustomerWhereInput> | null
   items?: Prisma.OrderItemListRelationFilter
   pushSubscriptions?: Prisma.OrderPushSubscriptionListRelationFilter
+  posPayments?: Prisma.PosPaymentListRelationFilter
 }, "id" | "tenantId_clientId">
 
 export type OrderOrderByWithAggregationInput = {
@@ -528,6 +531,7 @@ export type OrderCreateInput = {
   customer?: Prisma.CustomerCreateNestedOneWithoutOrdersInput
   items?: Prisma.OrderItemCreateNestedManyWithoutOrderInput
   pushSubscriptions?: Prisma.OrderPushSubscriptionCreateNestedManyWithoutOrderInput
+  posPayments?: Prisma.PosPaymentCreateNestedManyWithoutOrderInput
 }
 
 export type OrderUncheckedCreateInput = {
@@ -556,6 +560,7 @@ export type OrderUncheckedCreateInput = {
   updatedAt?: Date | string
   items?: Prisma.OrderItemUncheckedCreateNestedManyWithoutOrderInput
   pushSubscriptions?: Prisma.OrderPushSubscriptionUncheckedCreateNestedManyWithoutOrderInput
+  posPayments?: Prisma.PosPaymentUncheckedCreateNestedManyWithoutOrderInput
 }
 
 export type OrderUpdateInput = {
@@ -584,6 +589,7 @@ export type OrderUpdateInput = {
   customer?: Prisma.CustomerUpdateOneWithoutOrdersNestedInput
   items?: Prisma.OrderItemUpdateManyWithoutOrderNestedInput
   pushSubscriptions?: Prisma.OrderPushSubscriptionUpdateManyWithoutOrderNestedInput
+  posPayments?: Prisma.PosPaymentUpdateManyWithoutOrderNestedInput
 }
 
 export type OrderUncheckedUpdateInput = {
@@ -612,6 +618,7 @@ export type OrderUncheckedUpdateInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   items?: Prisma.OrderItemUncheckedUpdateManyWithoutOrderNestedInput
   pushSubscriptions?: Prisma.OrderPushSubscriptionUncheckedUpdateManyWithoutOrderNestedInput
+  posPayments?: Prisma.PosPaymentUncheckedUpdateManyWithoutOrderNestedInput
 }
 
 export type OrderCreateManyInput = {
@@ -892,6 +899,20 @@ export type OrderUpdateOneRequiredWithoutItemsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.OrderUpdateToOneWithWhereWithoutItemsInput, Prisma.OrderUpdateWithoutItemsInput>, Prisma.OrderUncheckedUpdateWithoutItemsInput>
 }
 
+export type OrderCreateNestedOneWithoutPosPaymentsInput = {
+  create?: Prisma.XOR<Prisma.OrderCreateWithoutPosPaymentsInput, Prisma.OrderUncheckedCreateWithoutPosPaymentsInput>
+  connectOrCreate?: Prisma.OrderCreateOrConnectWithoutPosPaymentsInput
+  connect?: Prisma.OrderWhereUniqueInput
+}
+
+export type OrderUpdateOneRequiredWithoutPosPaymentsNestedInput = {
+  create?: Prisma.XOR<Prisma.OrderCreateWithoutPosPaymentsInput, Prisma.OrderUncheckedCreateWithoutPosPaymentsInput>
+  connectOrCreate?: Prisma.OrderCreateOrConnectWithoutPosPaymentsInput
+  upsert?: Prisma.OrderUpsertWithoutPosPaymentsInput
+  connect?: Prisma.OrderWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.OrderUpdateToOneWithWhereWithoutPosPaymentsInput, Prisma.OrderUpdateWithoutPosPaymentsInput>, Prisma.OrderUncheckedUpdateWithoutPosPaymentsInput>
+}
+
 export type OrderCreateNestedManyWithoutCustomerInput = {
   create?: Prisma.XOR<Prisma.OrderCreateWithoutCustomerInput, Prisma.OrderUncheckedCreateWithoutCustomerInput> | Prisma.OrderCreateWithoutCustomerInput[] | Prisma.OrderUncheckedCreateWithoutCustomerInput[]
   connectOrCreate?: Prisma.OrderCreateOrConnectWithoutCustomerInput | Prisma.OrderCreateOrConnectWithoutCustomerInput[]
@@ -959,6 +980,7 @@ export type OrderCreateWithoutTenantInput = {
   customer?: Prisma.CustomerCreateNestedOneWithoutOrdersInput
   items?: Prisma.OrderItemCreateNestedManyWithoutOrderInput
   pushSubscriptions?: Prisma.OrderPushSubscriptionCreateNestedManyWithoutOrderInput
+  posPayments?: Prisma.PosPaymentCreateNestedManyWithoutOrderInput
 }
 
 export type OrderUncheckedCreateWithoutTenantInput = {
@@ -986,6 +1008,7 @@ export type OrderUncheckedCreateWithoutTenantInput = {
   updatedAt?: Date | string
   items?: Prisma.OrderItemUncheckedCreateNestedManyWithoutOrderInput
   pushSubscriptions?: Prisma.OrderPushSubscriptionUncheckedCreateNestedManyWithoutOrderInput
+  posPayments?: Prisma.PosPaymentUncheckedCreateNestedManyWithoutOrderInput
 }
 
 export type OrderCreateOrConnectWithoutTenantInput = {
@@ -1068,6 +1091,7 @@ export type OrderCreateWithoutPushSubscriptionsInput = {
   tenant: Prisma.TenantCreateNestedOneWithoutOrdersInput
   customer?: Prisma.CustomerCreateNestedOneWithoutOrdersInput
   items?: Prisma.OrderItemCreateNestedManyWithoutOrderInput
+  posPayments?: Prisma.PosPaymentCreateNestedManyWithoutOrderInput
 }
 
 export type OrderUncheckedCreateWithoutPushSubscriptionsInput = {
@@ -1095,6 +1119,7 @@ export type OrderUncheckedCreateWithoutPushSubscriptionsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   items?: Prisma.OrderItemUncheckedCreateNestedManyWithoutOrderInput
+  posPayments?: Prisma.PosPaymentUncheckedCreateNestedManyWithoutOrderInput
 }
 
 export type OrderCreateOrConnectWithoutPushSubscriptionsInput = {
@@ -1138,6 +1163,7 @@ export type OrderUpdateWithoutPushSubscriptionsInput = {
   tenant?: Prisma.TenantUpdateOneRequiredWithoutOrdersNestedInput
   customer?: Prisma.CustomerUpdateOneWithoutOrdersNestedInput
   items?: Prisma.OrderItemUpdateManyWithoutOrderNestedInput
+  posPayments?: Prisma.PosPaymentUpdateManyWithoutOrderNestedInput
 }
 
 export type OrderUncheckedUpdateWithoutPushSubscriptionsInput = {
@@ -1165,6 +1191,7 @@ export type OrderUncheckedUpdateWithoutPushSubscriptionsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   items?: Prisma.OrderItemUncheckedUpdateManyWithoutOrderNestedInput
+  posPayments?: Prisma.PosPaymentUncheckedUpdateManyWithoutOrderNestedInput
 }
 
 export type OrderCreateWithoutItemsInput = {
@@ -1192,6 +1219,7 @@ export type OrderCreateWithoutItemsInput = {
   tenant: Prisma.TenantCreateNestedOneWithoutOrdersInput
   customer?: Prisma.CustomerCreateNestedOneWithoutOrdersInput
   pushSubscriptions?: Prisma.OrderPushSubscriptionCreateNestedManyWithoutOrderInput
+  posPayments?: Prisma.PosPaymentCreateNestedManyWithoutOrderInput
 }
 
 export type OrderUncheckedCreateWithoutItemsInput = {
@@ -1219,6 +1247,7 @@ export type OrderUncheckedCreateWithoutItemsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   pushSubscriptions?: Prisma.OrderPushSubscriptionUncheckedCreateNestedManyWithoutOrderInput
+  posPayments?: Prisma.PosPaymentUncheckedCreateNestedManyWithoutOrderInput
 }
 
 export type OrderCreateOrConnectWithoutItemsInput = {
@@ -1262,6 +1291,7 @@ export type OrderUpdateWithoutItemsInput = {
   tenant?: Prisma.TenantUpdateOneRequiredWithoutOrdersNestedInput
   customer?: Prisma.CustomerUpdateOneWithoutOrdersNestedInput
   pushSubscriptions?: Prisma.OrderPushSubscriptionUpdateManyWithoutOrderNestedInput
+  posPayments?: Prisma.PosPaymentUpdateManyWithoutOrderNestedInput
 }
 
 export type OrderUncheckedUpdateWithoutItemsInput = {
@@ -1288,6 +1318,135 @@ export type OrderUncheckedUpdateWithoutItemsInput = {
   canceledBy?: Prisma.NullableEnumCanceledByFieldUpdateOperationsInput | $Enums.CanceledBy | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  pushSubscriptions?: Prisma.OrderPushSubscriptionUncheckedUpdateManyWithoutOrderNestedInput
+  posPayments?: Prisma.PosPaymentUncheckedUpdateManyWithoutOrderNestedInput
+}
+
+export type OrderCreateWithoutPosPaymentsInput = {
+  id?: string
+  customerName: string
+  customerPhone?: string | null
+  address?: string | null
+  origin?: $Enums.OrderOrigin
+  clientId?: string | null
+  status?: $Enums.OrderStatus
+  subtotal: number
+  deliveryFee: number
+  total: number
+  paymentMethod?: $Enums.PaymentMethod | null
+  tableLabel?: string | null
+  deliveryType?: $Enums.DeliveryType
+  changeFor?: number | null
+  note?: string | null
+  source?: string | null
+  closedAt?: Date | string | null
+  cancelReason?: string | null
+  canceledBy?: $Enums.CanceledBy | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  tenant: Prisma.TenantCreateNestedOneWithoutOrdersInput
+  customer?: Prisma.CustomerCreateNestedOneWithoutOrdersInput
+  items?: Prisma.OrderItemCreateNestedManyWithoutOrderInput
+  pushSubscriptions?: Prisma.OrderPushSubscriptionCreateNestedManyWithoutOrderInput
+}
+
+export type OrderUncheckedCreateWithoutPosPaymentsInput = {
+  id?: string
+  tenantId: string
+  customerId?: string | null
+  customerName: string
+  customerPhone?: string | null
+  address?: string | null
+  origin?: $Enums.OrderOrigin
+  clientId?: string | null
+  status?: $Enums.OrderStatus
+  subtotal: number
+  deliveryFee: number
+  total: number
+  paymentMethod?: $Enums.PaymentMethod | null
+  tableLabel?: string | null
+  deliveryType?: $Enums.DeliveryType
+  changeFor?: number | null
+  note?: string | null
+  source?: string | null
+  closedAt?: Date | string | null
+  cancelReason?: string | null
+  canceledBy?: $Enums.CanceledBy | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  items?: Prisma.OrderItemUncheckedCreateNestedManyWithoutOrderInput
+  pushSubscriptions?: Prisma.OrderPushSubscriptionUncheckedCreateNestedManyWithoutOrderInput
+}
+
+export type OrderCreateOrConnectWithoutPosPaymentsInput = {
+  where: Prisma.OrderWhereUniqueInput
+  create: Prisma.XOR<Prisma.OrderCreateWithoutPosPaymentsInput, Prisma.OrderUncheckedCreateWithoutPosPaymentsInput>
+}
+
+export type OrderUpsertWithoutPosPaymentsInput = {
+  update: Prisma.XOR<Prisma.OrderUpdateWithoutPosPaymentsInput, Prisma.OrderUncheckedUpdateWithoutPosPaymentsInput>
+  create: Prisma.XOR<Prisma.OrderCreateWithoutPosPaymentsInput, Prisma.OrderUncheckedCreateWithoutPosPaymentsInput>
+  where?: Prisma.OrderWhereInput
+}
+
+export type OrderUpdateToOneWithWhereWithoutPosPaymentsInput = {
+  where?: Prisma.OrderWhereInput
+  data: Prisma.XOR<Prisma.OrderUpdateWithoutPosPaymentsInput, Prisma.OrderUncheckedUpdateWithoutPosPaymentsInput>
+}
+
+export type OrderUpdateWithoutPosPaymentsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  customerName?: Prisma.StringFieldUpdateOperationsInput | string
+  customerPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  origin?: Prisma.EnumOrderOriginFieldUpdateOperationsInput | $Enums.OrderOrigin
+  clientId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
+  subtotal?: Prisma.IntFieldUpdateOperationsInput | number
+  deliveryFee?: Prisma.IntFieldUpdateOperationsInput | number
+  total?: Prisma.IntFieldUpdateOperationsInput | number
+  paymentMethod?: Prisma.NullableEnumPaymentMethodFieldUpdateOperationsInput | $Enums.PaymentMethod | null
+  tableLabel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deliveryType?: Prisma.EnumDeliveryTypeFieldUpdateOperationsInput | $Enums.DeliveryType
+  changeFor?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  source?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  closedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  cancelReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  canceledBy?: Prisma.NullableEnumCanceledByFieldUpdateOperationsInput | $Enums.CanceledBy | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  tenant?: Prisma.TenantUpdateOneRequiredWithoutOrdersNestedInput
+  customer?: Prisma.CustomerUpdateOneWithoutOrdersNestedInput
+  items?: Prisma.OrderItemUpdateManyWithoutOrderNestedInput
+  pushSubscriptions?: Prisma.OrderPushSubscriptionUpdateManyWithoutOrderNestedInput
+}
+
+export type OrderUncheckedUpdateWithoutPosPaymentsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
+  customerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  customerName?: Prisma.StringFieldUpdateOperationsInput | string
+  customerPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  origin?: Prisma.EnumOrderOriginFieldUpdateOperationsInput | $Enums.OrderOrigin
+  clientId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
+  subtotal?: Prisma.IntFieldUpdateOperationsInput | number
+  deliveryFee?: Prisma.IntFieldUpdateOperationsInput | number
+  total?: Prisma.IntFieldUpdateOperationsInput | number
+  paymentMethod?: Prisma.NullableEnumPaymentMethodFieldUpdateOperationsInput | $Enums.PaymentMethod | null
+  tableLabel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deliveryType?: Prisma.EnumDeliveryTypeFieldUpdateOperationsInput | $Enums.DeliveryType
+  changeFor?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  source?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  closedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  cancelReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  canceledBy?: Prisma.NullableEnumCanceledByFieldUpdateOperationsInput | $Enums.CanceledBy | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  items?: Prisma.OrderItemUncheckedUpdateManyWithoutOrderNestedInput
   pushSubscriptions?: Prisma.OrderPushSubscriptionUncheckedUpdateManyWithoutOrderNestedInput
 }
 
@@ -1316,6 +1475,7 @@ export type OrderCreateWithoutCustomerInput = {
   tenant: Prisma.TenantCreateNestedOneWithoutOrdersInput
   items?: Prisma.OrderItemCreateNestedManyWithoutOrderInput
   pushSubscriptions?: Prisma.OrderPushSubscriptionCreateNestedManyWithoutOrderInput
+  posPayments?: Prisma.PosPaymentCreateNestedManyWithoutOrderInput
 }
 
 export type OrderUncheckedCreateWithoutCustomerInput = {
@@ -1343,6 +1503,7 @@ export type OrderUncheckedCreateWithoutCustomerInput = {
   updatedAt?: Date | string
   items?: Prisma.OrderItemUncheckedCreateNestedManyWithoutOrderInput
   pushSubscriptions?: Prisma.OrderPushSubscriptionUncheckedCreateNestedManyWithoutOrderInput
+  posPayments?: Prisma.PosPaymentUncheckedCreateNestedManyWithoutOrderInput
 }
 
 export type OrderCreateOrConnectWithoutCustomerInput = {
@@ -1421,6 +1582,7 @@ export type OrderUpdateWithoutTenantInput = {
   customer?: Prisma.CustomerUpdateOneWithoutOrdersNestedInput
   items?: Prisma.OrderItemUpdateManyWithoutOrderNestedInput
   pushSubscriptions?: Prisma.OrderPushSubscriptionUpdateManyWithoutOrderNestedInput
+  posPayments?: Prisma.PosPaymentUpdateManyWithoutOrderNestedInput
 }
 
 export type OrderUncheckedUpdateWithoutTenantInput = {
@@ -1448,6 +1610,7 @@ export type OrderUncheckedUpdateWithoutTenantInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   items?: Prisma.OrderItemUncheckedUpdateManyWithoutOrderNestedInput
   pushSubscriptions?: Prisma.OrderPushSubscriptionUncheckedUpdateManyWithoutOrderNestedInput
+  posPayments?: Prisma.PosPaymentUncheckedUpdateManyWithoutOrderNestedInput
 }
 
 export type OrderUncheckedUpdateManyWithoutTenantInput = {
@@ -1525,6 +1688,7 @@ export type OrderUpdateWithoutCustomerInput = {
   tenant?: Prisma.TenantUpdateOneRequiredWithoutOrdersNestedInput
   items?: Prisma.OrderItemUpdateManyWithoutOrderNestedInput
   pushSubscriptions?: Prisma.OrderPushSubscriptionUpdateManyWithoutOrderNestedInput
+  posPayments?: Prisma.PosPaymentUpdateManyWithoutOrderNestedInput
 }
 
 export type OrderUncheckedUpdateWithoutCustomerInput = {
@@ -1552,6 +1716,7 @@ export type OrderUncheckedUpdateWithoutCustomerInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   items?: Prisma.OrderItemUncheckedUpdateManyWithoutOrderNestedInput
   pushSubscriptions?: Prisma.OrderPushSubscriptionUncheckedUpdateManyWithoutOrderNestedInput
+  posPayments?: Prisma.PosPaymentUncheckedUpdateManyWithoutOrderNestedInput
 }
 
 export type OrderUncheckedUpdateManyWithoutCustomerInput = {
@@ -1587,11 +1752,13 @@ export type OrderUncheckedUpdateManyWithoutCustomerInput = {
 export type OrderCountOutputType = {
   items: number
   pushSubscriptions: number
+  posPayments: number
 }
 
 export type OrderCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   items?: boolean | OrderCountOutputTypeCountItemsArgs
   pushSubscriptions?: boolean | OrderCountOutputTypeCountPushSubscriptionsArgs
+  posPayments?: boolean | OrderCountOutputTypeCountPosPaymentsArgs
 }
 
 /**
@@ -1616,6 +1783,13 @@ export type OrderCountOutputTypeCountItemsArgs<ExtArgs extends runtime.Types.Ext
  */
 export type OrderCountOutputTypeCountPushSubscriptionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.OrderPushSubscriptionWhereInput
+}
+
+/**
+ * OrderCountOutputType without action
+ */
+export type OrderCountOutputTypeCountPosPaymentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.PosPaymentWhereInput
 }
 
 
@@ -1647,6 +1821,7 @@ export type OrderSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   customer?: boolean | Prisma.Order$customerArgs<ExtArgs>
   items?: boolean | Prisma.Order$itemsArgs<ExtArgs>
   pushSubscriptions?: boolean | Prisma.Order$pushSubscriptionsArgs<ExtArgs>
+  posPayments?: boolean | Prisma.Order$posPaymentsArgs<ExtArgs>
   _count?: boolean | Prisma.OrderCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["order"]>
 
@@ -1738,6 +1913,7 @@ export type OrderInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   customer?: boolean | Prisma.Order$customerArgs<ExtArgs>
   items?: boolean | Prisma.Order$itemsArgs<ExtArgs>
   pushSubscriptions?: boolean | Prisma.Order$pushSubscriptionsArgs<ExtArgs>
+  posPayments?: boolean | Prisma.Order$posPaymentsArgs<ExtArgs>
   _count?: boolean | Prisma.OrderCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type OrderIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1756,6 +1932,7 @@ export type $OrderPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs 
     customer: Prisma.$CustomerPayload<ExtArgs> | null
     items: Prisma.$OrderItemPayload<ExtArgs>[]
     pushSubscriptions: Prisma.$OrderPushSubscriptionPayload<ExtArgs>[]
+    posPayments: Prisma.$PosPaymentPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -2179,6 +2356,7 @@ export interface Prisma__OrderClient<T, Null = never, ExtArgs extends runtime.Ty
   customer<T extends Prisma.Order$customerArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Order$customerArgs<ExtArgs>>): Prisma.Prisma__CustomerClient<runtime.Types.Result.GetResult<Prisma.$CustomerPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   items<T extends Prisma.Order$itemsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Order$itemsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$OrderItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   pushSubscriptions<T extends Prisma.Order$pushSubscriptionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Order$pushSubscriptionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$OrderPushSubscriptionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  posPayments<T extends Prisma.Order$posPaymentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Order$posPaymentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PosPaymentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2696,6 +2874,30 @@ export type Order$pushSubscriptionsArgs<ExtArgs extends runtime.Types.Extensions
   take?: number
   skip?: number
   distinct?: Prisma.OrderPushSubscriptionScalarFieldEnum | Prisma.OrderPushSubscriptionScalarFieldEnum[]
+}
+
+/**
+ * Order.posPayments
+ */
+export type Order$posPaymentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the PosPayment
+   */
+  select?: Prisma.PosPaymentSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the PosPayment
+   */
+  omit?: Prisma.PosPaymentOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PosPaymentInclude<ExtArgs> | null
+  where?: Prisma.PosPaymentWhereInput
+  orderBy?: Prisma.PosPaymentOrderByWithRelationInput | Prisma.PosPaymentOrderByWithRelationInput[]
+  cursor?: Prisma.PosPaymentWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.PosPaymentScalarFieldEnum | Prisma.PosPaymentScalarFieldEnum[]
 }
 
 /**

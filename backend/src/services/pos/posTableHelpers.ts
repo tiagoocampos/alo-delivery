@@ -51,6 +51,12 @@ export async function recalculateTableTotals(tx: PosTx, orderId: string) {
     return subtotal;
 }
 
+// Itens de rodada aparecem na ordem em que foram tocados.
+const posItemsOrder: Prisma.OrderItemOrderByWithRelationInput[] = [
+    { sentAt: { sort: "asc", nulls: "first" } },
+    { id: "asc" }
+];
+
 export const posTableDetailSelect = {
     id: true,
     tableLabel: true,
@@ -61,18 +67,34 @@ export const posTableDetailSelect = {
     subtotal: true,
     total: true,
     items: {
-        orderBy: { id: "asc" },
+        orderBy: posItemsOrder,
         select: {
             id: true,
             name: true,
             quantity: true,
             unitPrice: true,
+            paymentId: true,
+            note: true,
+            roundNumber: true,
+            sentAt: true,
+            waiterName: true,
+            printRequestedAt: true,
+            printedAt: true,
             extras: {
                 select: {
                     name: true,
                     price: true
                 }
             }
+        }
+    },
+    posPayments: {
+        orderBy: { paidAt: "asc" },
+        select: {
+            id: true,
+            paymentMethod: true,
+            amount: true,
+            paidAt: true
         }
     }
 } as const;
@@ -90,6 +112,12 @@ export async function loadPosTableDetail(tx: PosTx | typeof prismaClient, tenant
 
     const { tableLabel, createdAt, ...rest } = order;
 
+    // Mesa fechada antes do pagamento por item não tem pagamentos gravados,
+    // mas está paga por inteiro.
+    const closed = rest.status === "entregue";
+    const items = rest.items.map(item => ({ ...item, paid: closed || item.paymentId !== null }));
+    const openTotal = sumPosItems(items.filter(item => !item.paid));
+
     return {
         id: rest.id,
         label: tableLabel,
@@ -99,6 +127,9 @@ export async function loadPosTableDetail(tx: PosTx | typeof prismaClient, tenant
         paymentMethod: rest.paymentMethod,
         subtotal: rest.subtotal,
         total: rest.total,
-        items: rest.items
+        paidTotal: rest.total - openTotal,
+        openTotal,
+        payments: rest.posPayments,
+        items
     };
 }

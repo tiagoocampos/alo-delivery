@@ -412,6 +412,7 @@ export const ModelName = {
   Order: 'Order',
   OrderPushSubscription: 'OrderPushSubscription',
   OrderItem: 'OrderItem',
+  PosPayment: 'PosPayment',
   OrderItemFlavor: 'OrderItemFlavor',
   OrderItemExtra: 'OrderItemExtra',
   LoyaltyPoint: 'LoyaltyPoint',
@@ -434,7 +435,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "tenant" | "subscription" | "platformPayment" | "platformExpense" | "user" | "passwordResetToken" | "category" | "categorySize" | "categoryCrust" | "product" | "productVariant" | "productExtra" | "order" | "orderPushSubscription" | "orderItem" | "orderItemFlavor" | "orderItemExtra" | "loyaltyPoint" | "customer" | "customerFavorite" | "address" | "lead"
+    modelProps: "tenant" | "subscription" | "platformPayment" | "platformExpense" | "user" | "passwordResetToken" | "category" | "categorySize" | "categoryCrust" | "product" | "productVariant" | "productExtra" | "order" | "orderPushSubscription" | "orderItem" | "posPayment" | "orderItemFlavor" | "orderItemExtra" | "loyaltyPoint" | "customer" | "customerFavorite" | "address" | "lead"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -1548,6 +1549,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    PosPayment: {
+      payload: Prisma.$PosPaymentPayload<ExtArgs>
+      fields: Prisma.PosPaymentFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.PosPaymentFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PosPaymentPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.PosPaymentFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PosPaymentPayload>
+        }
+        findFirst: {
+          args: Prisma.PosPaymentFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PosPaymentPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.PosPaymentFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PosPaymentPayload>
+        }
+        findMany: {
+          args: Prisma.PosPaymentFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PosPaymentPayload>[]
+        }
+        create: {
+          args: Prisma.PosPaymentCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PosPaymentPayload>
+        }
+        createMany: {
+          args: Prisma.PosPaymentCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.PosPaymentCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PosPaymentPayload>[]
+        }
+        delete: {
+          args: Prisma.PosPaymentDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PosPaymentPayload>
+        }
+        update: {
+          args: Prisma.PosPaymentUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PosPaymentPayload>
+        }
+        deleteMany: {
+          args: Prisma.PosPaymentDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.PosPaymentUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.PosPaymentUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PosPaymentPayload>[]
+        }
+        upsert: {
+          args: Prisma.PosPaymentUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PosPaymentPayload>
+        }
+        aggregate: {
+          args: Prisma.PosPaymentAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregatePosPayment>
+        }
+        groupBy: {
+          args: Prisma.PosPaymentGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PosPaymentGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.PosPaymentCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PosPaymentCountAggregateOutputType> | number
+        }
+      }
+    }
     OrderItemFlavor: {
       payload: Prisma.$OrderItemFlavorPayload<ExtArgs>
       fields: Prisma.OrderItemFlavorFieldRefs
@@ -2313,10 +2388,33 @@ export const OrderItemScalarFieldEnum = {
   categoryCrustId: 'categoryCrustId',
   quantity: 'quantity',
   unitPrice: 'unitPrice',
-  note: 'note'
+  note: 'note',
+  paymentId: 'paymentId',
+  roundNumber: 'roundNumber',
+  roundClientId: 'roundClientId',
+  sentAt: 'sentAt',
+  sentByUserId: 'sentByUserId',
+  waiterName: 'waiterName',
+  printRequestedAt: 'printRequestedAt',
+  printClaimId: 'printClaimId',
+  printClaimedAt: 'printClaimedAt',
+  printedAt: 'printedAt'
 } as const
 
 export type OrderItemScalarFieldEnum = (typeof OrderItemScalarFieldEnum)[keyof typeof OrderItemScalarFieldEnum]
+
+
+export const PosPaymentScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  orderId: 'orderId',
+  paymentMethod: 'paymentMethod',
+  amount: 'amount',
+  clientId: 'clientId',
+  paidAt: 'paidAt'
+} as const
+
+export type PosPaymentScalarFieldEnum = (typeof PosPaymentScalarFieldEnum)[keyof typeof PosPaymentScalarFieldEnum]
 
 
 export const OrderItemFlavorScalarFieldEnum = {
@@ -2817,6 +2915,7 @@ export type GlobalOmitConfig = {
   order?: Prisma.OrderOmit
   orderPushSubscription?: Prisma.OrderPushSubscriptionOmit
   orderItem?: Prisma.OrderItemOmit
+  posPayment?: Prisma.PosPaymentOmit
   orderItemFlavor?: Prisma.OrderItemFlavorOmit
   orderItemExtra?: Prisma.OrderItemExtraOmit
   loyaltyPoint?: Prisma.LoyaltyPointOmit

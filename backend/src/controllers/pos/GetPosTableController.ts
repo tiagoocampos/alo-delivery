@@ -1,5 +1,6 @@
 import { Request, Response } from "express";
 import { GetPosTableService } from "../../services/pos/GetPosTableService.js";
+import { waiterTableView } from "../../services/pos/waiterView.js";
 
 class GetPosTableController {
     async handle(req: Request, res: Response) {
@@ -11,7 +12,7 @@ class GetPosTableController {
             tableId: id
         });
 
-        return res.json(table);
+        return res.json(req.auth.role === "store_waiter" ? waiterTableView(table) : table);
     }
 }
 

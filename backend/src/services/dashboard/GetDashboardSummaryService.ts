@@ -1,6 +1,6 @@
 import prismaClient from "../../prisma/index.js";
 import { getMonthRange } from "../../utils/dateRange.js";
-import { revenueOrdersWhere } from "../../utils/orderRevenue.js";
+import { findPosPayments, orderRevenueAmount, revenueOrdersWhere } from "../../utils/orderRevenue.js";
 
 interface GetDashboardSummaryServiceProps {
     tenantId: string;
@@ -22,12 +22,16 @@ class GetDashboardSummaryService {
             const orders = await prismaClient.order.findMany({
                 where: revenueOrdersWhere(tenantId, start, end),
                 select: {
-                    total: true
+                    total: true,
+                    _count: { select: { posPayments: true } }
                 }
             });
+            const payments = await findPosPayments(tenantId, start, end);
 
             return {
-                totalRevenue: orders.reduce((sum, order) => sum + order.total, 0),
+                totalRevenue:
+                    orders.reduce((sum, order) => sum + orderRevenueAmount(order), 0) +
+                    payments.reduce((sum, payment) => sum + payment.amount, 0),
                 totalOrders: orders.length
             };
         };

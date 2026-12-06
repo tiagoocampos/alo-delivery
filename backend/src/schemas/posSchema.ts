@@ -48,6 +48,26 @@ const posItemSchema = z.discriminatedUnion("type", [productPosItemSchema, custom
 
 const tableIdParam = z.string().uuid({ message: "Mesa inválida" });
 
+// Rodada de mesa: os mesmos itens do PDV mais pizza, cada um com observação.
+const note = z.string().trim().max(300, { message: "A observação deve ter no máximo 300 caracteres" }).optional();
+
+const sizePosItemSchema = z.object({
+    type: z.literal("size"),
+    categorySizeId: z.string().uuid({ message: "Tamanho inválido" }),
+    flavorProductIds: z
+        .array(z.string().uuid({ message: "Sabor inválido" }))
+        .min(1, { message: "Escolha pelo menos 1 sabor" })
+        .max(8, { message: "Sabores demais em um item" }),
+    categoryCrustId: z.string().uuid({ message: "Borda inválida" }).optional(),
+    quantity,
+});
+
+const roundItemSchema = z.discriminatedUnion("type", [
+    productPosItemSchema.extend({ note }),
+    customPosItemSchema.extend({ note }),
+    sizePosItemSchema.extend({ note }),
+]);
+
 /* ---------------------------------------------------------------------------
  * Venda rápida (sem mesa)
  * ------------------------------------------------------------------------ */
@@ -133,8 +153,80 @@ export const closePosTableSchema =
         params: z.object({
             id: tableIdParam,
         }),
+        // Sem forma de pagamento: só fecha se não houver item em aberto.
+        body: z.object({
+            paymentMethod: paymentMethod.optional(),
+        }).optional()
+    })
+
+export const addPosRoundSchema =
+    z.object({
+        params: z.object({
+            id: tableIdParam,
+        }),
+        body: z.object({
+            clientId: z.string().uuid({ message: "Identificador da rodada inválido" }).optional(),
+            items: z
+                .array(roundItemSchema)
+                .min(1, { message: "A rodada precisa de pelo menos um item" })
+                .max(50, { message: "A rodada pode ter no máximo 50 itens" }),
+        })
+    })
+
+export const getPosRoundSchema =
+    z.object({
+        params: z.object({
+            id: tableIdParam,
+            number: z.string().regex(/^\d{1,4}$/, { message: "Rodada inválida" }),
+        })
+    })
+
+const roundParams = z.object({
+    id: tableIdParam,
+    number: z.string().regex(/^\d{1,4}$/, { message: "Rodada inválida" }),
+});
+
+const claimId = z.string().uuid({ message: "Identificador da impressão inválido" });
+
+export const claimPosRoundPrintSchema =
+    z.object({
+        params: roundParams,
+        body: z.object({ claimId })
+    })
+
+export const posRoundPrintedSchema =
+    z.object({
+        params: roundParams,
+        body: z.object({ claimId: claimId.optional() }).optional()
+    })
+
+export const payPosTableItemsSchema =
+    z.object({
+        params: z.object({
+            id: tableIdParam,
+        }),
         body: z.object({
             paymentMethod,
+            clientId: z.string().uuid({ message: "Identificador do pagamento inválido" }).optional(),
+            // Sem "quantity" paga a linha inteira.
+            items: z
+                .array(z.object({
+                    itemId: z.string().uuid({ message: "Item inválido" }),
+                    quantity: quantity.optional(),
+                }))
+                .min(1, { message: "Selecione pelo menos um item" })
+                .max(200, { message: "Muitos itens em um só pagamento" })
+                .refine(items => new Set(items.map(item => item.itemId)).size === items.length, {
+                    message: "Há itens repetidos no pagamento"
+                }),
+        })
+    })
+
+export const undoPosPaymentSchema =
+    z.object({
+        params: z.object({
+            id: tableIdParam,
+            paymentId: z.string().uuid({ message: "Pagamento inválido" }),
         })
     })
 

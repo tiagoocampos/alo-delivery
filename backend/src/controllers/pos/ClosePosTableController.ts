@@ -4,7 +4,8 @@ import { ClosePosTableService } from "../../services/pos/ClosePosTableService.js
 class ClosePosTableController {
     async handle(req: Request, res: Response) {
         const id = req.params.id as string;
-        const { paymentMethod } = req.body;
+        // Fechar uma mesa já paga pode chegar sem corpo.
+        const paymentMethod = req.body?.paymentMethod;
 
         const closePosTableService = new ClosePosTableService();
         const table = await closePosTableService.execute({

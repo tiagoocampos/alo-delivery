@@ -40,6 +40,8 @@ class AddPosTableItemService {
                     variantId: true,
                     quantity: true,
                     unitPrice: true,
+                    paymentId: true,
+                    roundNumber: true,
                     extras: { select: { productExtraId: true } }
                 }
             });
@@ -47,11 +49,14 @@ class AddPosTableItemService {
             // Linha idêntica (mesmo produto, variante e extras) soma quantidade.
             // Só junta se o preço congelado da linha for o mesmo: se o cadastro
             // mudou de preço no meio da conta, vira linha nova com o preço novo.
-            // Item avulso sempre vira linha nova.
+            // Item avulso sempre vira linha nova, e linha já paga ou já enviada em rodada
+            // nunca recebe mais.
             const extrasKey = (ids: string[]) => [...ids].sort().join(",");
             const builtExtrasKey = extrasKey(built!.extras.map(extra => extra.productExtraId));
 
             const sameLine = built!.productId === null ? undefined : lines.find(line =>
+                line.paymentId === null &&
+                line.roundNumber === null &&
                 line.productId === built!.productId &&
                 line.variantId === built!.variantId &&
                 line.unitPrice === built!.unitPrice &&

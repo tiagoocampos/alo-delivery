@@ -1,5 +1,6 @@
 import prismaClient from "../../prisma/index.js";
 import { formatDateOnly, getDayRange } from "../../utils/dateRange.js";
+import { findPosPayments } from "../../utils/orderRevenue.js";
 import { posSaleSelect } from "./posSaleSelect.js";
 
 interface ListPosSalesServiceProps {
@@ -32,22 +33,38 @@ class ListPosSalesService {
         // Canceladas aparecem na lista (marcadas), mas ficam fora do resumo.
         const validSales = sales.filter(sale => sale.status !== "cancelado");
 
+        // O resumo é o dinheiro recebido no dia: pagamentos de mesa pela data do
+        // pagamento (inclusive de mesa ainda aberta) e, pelo total, as vendas sem
+        // pagamento gravado (venda rápida e mesas antigas). Nunca os dois.
+        const payments = await findPosPayments(tenantId, start, end);
+        const wholeSales = validSales.filter(sale => sale.posPayments.length === 0);
+
         const byPaymentMethod = PAYMENT_METHODS.map(paymentMethod => {
-            const ofMethod = validSales.filter(sale => sale.paymentMethod === paymentMethod);
+            const salesOfMethod = wholeSales.filter(sale => sale.paymentMethod === paymentMethod);
+            const paymentsOfMethod = payments.filter(payment => payment.paymentMethod === paymentMethod);
 
             return {
                 paymentMethod,
-                count: ofMethod.length,
-                total: ofMethod.reduce((sum, sale) => sum + sale.total, 0)
+                // Contas diferentes que receberam nessa forma.
+                count: salesOfMethod.length + new Set(paymentsOfMethod.map(payment => payment.orderId)).size,
+                total:
+                    salesOfMethod.reduce((sum, sale) => sum + sale.total, 0) +
+                    paymentsOfMethod.reduce((sum, payment) => sum + payment.amount, 0)
             };
         });
+
+        const closedIds = new Set(sales.map(sale => sale.id));
+        const openTablesReceived = payments
+            .filter(payment => !closedIds.has(payment.orderId))
+            .reduce((sum, payment) => sum + payment.amount, 0);
 
         return {
             date: date ?? formatDateOnly(new Date()),
             sales,
             summary: {
                 totalSales: validSales.length,
-                totalRevenue: validSales.reduce((sum, sale) => sum + sale.total, 0),
+                totalRevenue: byPaymentMethod.reduce((sum, entry) => sum + entry.total, 0),
+                openTablesReceived,
                 byPaymentMethod
             }
         };

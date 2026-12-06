@@ -29,11 +29,13 @@ export type AggregateOrderItem = {
 export type OrderItemAvgAggregateOutputType = {
   quantity: number | null
   unitPrice: number | null
+  roundNumber: number | null
 }
 
 export type OrderItemSumAggregateOutputType = {
   quantity: number | null
   unitPrice: number | null
+  roundNumber: number | null
 }
 
 export type OrderItemMinAggregateOutputType = {
@@ -47,6 +49,16 @@ export type OrderItemMinAggregateOutputType = {
   quantity: number | null
   unitPrice: number | null
   note: string | null
+  paymentId: string | null
+  roundNumber: number | null
+  roundClientId: string | null
+  sentAt: Date | null
+  sentByUserId: string | null
+  waiterName: string | null
+  printRequestedAt: Date | null
+  printClaimId: string | null
+  printClaimedAt: Date | null
+  printedAt: Date | null
 }
 
 export type OrderItemMaxAggregateOutputType = {
@@ -60,6 +72,16 @@ export type OrderItemMaxAggregateOutputType = {
   quantity: number | null
   unitPrice: number | null
   note: string | null
+  paymentId: string | null
+  roundNumber: number | null
+  roundClientId: string | null
+  sentAt: Date | null
+  sentByUserId: string | null
+  waiterName: string | null
+  printRequestedAt: Date | null
+  printClaimId: string | null
+  printClaimedAt: Date | null
+  printedAt: Date | null
 }
 
 export type OrderItemCountAggregateOutputType = {
@@ -73,6 +95,16 @@ export type OrderItemCountAggregateOutputType = {
   quantity: number
   unitPrice: number
   note: number
+  paymentId: number
+  roundNumber: number
+  roundClientId: number
+  sentAt: number
+  sentByUserId: number
+  waiterName: number
+  printRequestedAt: number
+  printClaimId: number
+  printClaimedAt: number
+  printedAt: number
   _all: number
 }
 
@@ -80,11 +112,13 @@ export type OrderItemCountAggregateOutputType = {
 export type OrderItemAvgAggregateInputType = {
   quantity?: true
   unitPrice?: true
+  roundNumber?: true
 }
 
 export type OrderItemSumAggregateInputType = {
   quantity?: true
   unitPrice?: true
+  roundNumber?: true
 }
 
 export type OrderItemMinAggregateInputType = {
@@ -98,6 +132,16 @@ export type OrderItemMinAggregateInputType = {
   quantity?: true
   unitPrice?: true
   note?: true
+  paymentId?: true
+  roundNumber?: true
+  roundClientId?: true
+  sentAt?: true
+  sentByUserId?: true
+  waiterName?: true
+  printRequestedAt?: true
+  printClaimId?: true
+  printClaimedAt?: true
+  printedAt?: true
 }
 
 export type OrderItemMaxAggregateInputType = {
@@ -111,6 +155,16 @@ export type OrderItemMaxAggregateInputType = {
   quantity?: true
   unitPrice?: true
   note?: true
+  paymentId?: true
+  roundNumber?: true
+  roundClientId?: true
+  sentAt?: true
+  sentByUserId?: true
+  waiterName?: true
+  printRequestedAt?: true
+  printClaimId?: true
+  printClaimedAt?: true
+  printedAt?: true
 }
 
 export type OrderItemCountAggregateInputType = {
@@ -124,6 +178,16 @@ export type OrderItemCountAggregateInputType = {
   quantity?: true
   unitPrice?: true
   note?: true
+  paymentId?: true
+  roundNumber?: true
+  roundClientId?: true
+  sentAt?: true
+  sentByUserId?: true
+  waiterName?: true
+  printRequestedAt?: true
+  printClaimId?: true
+  printClaimedAt?: true
+  printedAt?: true
   _all?: true
 }
 
@@ -224,6 +288,16 @@ export type OrderItemGroupByOutputType = {
   quantity: number
   unitPrice: number
   note: string | null
+  paymentId: string | null
+  roundNumber: number | null
+  roundClientId: string | null
+  sentAt: Date | null
+  sentByUserId: string | null
+  waiterName: string | null
+  printRequestedAt: Date | null
+  printClaimId: string | null
+  printClaimedAt: Date | null
+  printedAt: Date | null
   _count: OrderItemCountAggregateOutputType | null
   _avg: OrderItemAvgAggregateOutputType | null
   _sum: OrderItemSumAggregateOutputType | null
@@ -260,7 +334,18 @@ export type OrderItemWhereInput = {
   quantity?: Prisma.IntFilter<"OrderItem"> | number
   unitPrice?: Prisma.IntFilter<"OrderItem"> | number
   note?: Prisma.StringNullableFilter<"OrderItem"> | string | null
+  paymentId?: Prisma.StringNullableFilter<"OrderItem"> | string | null
+  roundNumber?: Prisma.IntNullableFilter<"OrderItem"> | number | null
+  roundClientId?: Prisma.StringNullableFilter<"OrderItem"> | string | null
+  sentAt?: Prisma.DateTimeNullableFilter<"OrderItem"> | Date | string | null
+  sentByUserId?: Prisma.StringNullableFilter<"OrderItem"> | string | null
+  waiterName?: Prisma.StringNullableFilter<"OrderItem"> | string | null
+  printRequestedAt?: Prisma.DateTimeNullableFilter<"OrderItem"> | Date | string | null
+  printClaimId?: Prisma.StringNullableFilter<"OrderItem"> | string | null
+  printClaimedAt?: Prisma.DateTimeNullableFilter<"OrderItem"> | Date | string | null
+  printedAt?: Prisma.DateTimeNullableFilter<"OrderItem"> | Date | string | null
   order?: Prisma.XOR<Prisma.OrderScalarRelationFilter, Prisma.OrderWhereInput>
+  payment?: Prisma.XOR<Prisma.PosPaymentNullableScalarRelationFilter, Prisma.PosPaymentWhereInput> | null
   product?: Prisma.XOR<Prisma.ProductNullableScalarRelationFilter, Prisma.ProductWhereInput> | null
   variant?: Prisma.XOR<Prisma.ProductVariantNullableScalarRelationFilter, Prisma.ProductVariantWhereInput> | null
   categorySize?: Prisma.XOR<Prisma.CategorySizeNullableScalarRelationFilter, Prisma.CategorySizeWhereInput> | null
@@ -280,7 +365,18 @@ export type OrderItemOrderByWithRelationInput = {
   quantity?: Prisma.SortOrder
   unitPrice?: Prisma.SortOrder
   note?: Prisma.SortOrderInput | Prisma.SortOrder
+  paymentId?: Prisma.SortOrderInput | Prisma.SortOrder
+  roundNumber?: Prisma.SortOrderInput | Prisma.SortOrder
+  roundClientId?: Prisma.SortOrderInput | Prisma.SortOrder
+  sentAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  sentByUserId?: Prisma.SortOrderInput | Prisma.SortOrder
+  waiterName?: Prisma.SortOrderInput | Prisma.SortOrder
+  printRequestedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  printClaimId?: Prisma.SortOrderInput | Prisma.SortOrder
+  printClaimedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  printedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   order?: Prisma.OrderOrderByWithRelationInput
+  payment?: Prisma.PosPaymentOrderByWithRelationInput
   product?: Prisma.ProductOrderByWithRelationInput
   variant?: Prisma.ProductVariantOrderByWithRelationInput
   categorySize?: Prisma.CategorySizeOrderByWithRelationInput
@@ -303,7 +399,18 @@ export type OrderItemWhereUniqueInput = Prisma.AtLeast<{
   quantity?: Prisma.IntFilter<"OrderItem"> | number
   unitPrice?: Prisma.IntFilter<"OrderItem"> | number
   note?: Prisma.StringNullableFilter<"OrderItem"> | string | null
+  paymentId?: Prisma.StringNullableFilter<"OrderItem"> | string | null
+  roundNumber?: Prisma.IntNullableFilter<"OrderItem"> | number | null
+  roundClientId?: Prisma.StringNullableFilter<"OrderItem"> | string | null
+  sentAt?: Prisma.DateTimeNullableFilter<"OrderItem"> | Date | string | null
+  sentByUserId?: Prisma.StringNullableFilter<"OrderItem"> | string | null
+  waiterName?: Prisma.StringNullableFilter<"OrderItem"> | string | null
+  printRequestedAt?: Prisma.DateTimeNullableFilter<"OrderItem"> | Date | string | null
+  printClaimId?: Prisma.StringNullableFilter<"OrderItem"> | string | null
+  printClaimedAt?: Prisma.DateTimeNullableFilter<"OrderItem"> | Date | string | null
+  printedAt?: Prisma.DateTimeNullableFilter<"OrderItem"> | Date | string | null
   order?: Prisma.XOR<Prisma.OrderScalarRelationFilter, Prisma.OrderWhereInput>
+  payment?: Prisma.XOR<Prisma.PosPaymentNullableScalarRelationFilter, Prisma.PosPaymentWhereInput> | null
   product?: Prisma.XOR<Prisma.ProductNullableScalarRelationFilter, Prisma.ProductWhereInput> | null
   variant?: Prisma.XOR<Prisma.ProductVariantNullableScalarRelationFilter, Prisma.ProductVariantWhereInput> | null
   categorySize?: Prisma.XOR<Prisma.CategorySizeNullableScalarRelationFilter, Prisma.CategorySizeWhereInput> | null
@@ -323,6 +430,16 @@ export type OrderItemOrderByWithAggregationInput = {
   quantity?: Prisma.SortOrder
   unitPrice?: Prisma.SortOrder
   note?: Prisma.SortOrderInput | Prisma.SortOrder
+  paymentId?: Prisma.SortOrderInput | Prisma.SortOrder
+  roundNumber?: Prisma.SortOrderInput | Prisma.SortOrder
+  roundClientId?: Prisma.SortOrderInput | Prisma.SortOrder
+  sentAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  sentByUserId?: Prisma.SortOrderInput | Prisma.SortOrder
+  waiterName?: Prisma.SortOrderInput | Prisma.SortOrder
+  printRequestedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  printClaimId?: Prisma.SortOrderInput | Prisma.SortOrder
+  printClaimedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  printedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.OrderItemCountOrderByAggregateInput
   _avg?: Prisma.OrderItemAvgOrderByAggregateInput
   _max?: Prisma.OrderItemMaxOrderByAggregateInput
@@ -344,6 +461,16 @@ export type OrderItemScalarWhereWithAggregatesInput = {
   quantity?: Prisma.IntWithAggregatesFilter<"OrderItem"> | number
   unitPrice?: Prisma.IntWithAggregatesFilter<"OrderItem"> | number
   note?: Prisma.StringNullableWithAggregatesFilter<"OrderItem"> | string | null
+  paymentId?: Prisma.StringNullableWithAggregatesFilter<"OrderItem"> | string | null
+  roundNumber?: Prisma.IntNullableWithAggregatesFilter<"OrderItem"> | number | null
+  roundClientId?: Prisma.StringNullableWithAggregatesFilter<"OrderItem"> | string | null
+  sentAt?: Prisma.DateTimeNullableWithAggregatesFilter<"OrderItem"> | Date | string | null
+  sentByUserId?: Prisma.StringNullableWithAggregatesFilter<"OrderItem"> | string | null
+  waiterName?: Prisma.StringNullableWithAggregatesFilter<"OrderItem"> | string | null
+  printRequestedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"OrderItem"> | Date | string | null
+  printClaimId?: Prisma.StringNullableWithAggregatesFilter<"OrderItem"> | string | null
+  printClaimedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"OrderItem"> | Date | string | null
+  printedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"OrderItem"> | Date | string | null
 }
 
 export type OrderItemCreateInput = {
@@ -352,7 +479,17 @@ export type OrderItemCreateInput = {
   quantity: number
   unitPrice: number
   note?: string | null
+  roundNumber?: number | null
+  roundClientId?: string | null
+  sentAt?: Date | string | null
+  sentByUserId?: string | null
+  waiterName?: string | null
+  printRequestedAt?: Date | string | null
+  printClaimId?: string | null
+  printClaimedAt?: Date | string | null
+  printedAt?: Date | string | null
   order: Prisma.OrderCreateNestedOneWithoutItemsInput
+  payment?: Prisma.PosPaymentCreateNestedOneWithoutItemsInput
   product?: Prisma.ProductCreateNestedOneWithoutOrderItemsInput
   variant?: Prisma.ProductVariantCreateNestedOneWithoutOrderItemsInput
   categorySize?: Prisma.CategorySizeCreateNestedOneWithoutOrderItemsInput
@@ -372,6 +509,16 @@ export type OrderItemUncheckedCreateInput = {
   quantity: number
   unitPrice: number
   note?: string | null
+  paymentId?: string | null
+  roundNumber?: number | null
+  roundClientId?: string | null
+  sentAt?: Date | string | null
+  sentByUserId?: string | null
+  waiterName?: string | null
+  printRequestedAt?: Date | string | null
+  printClaimId?: string | null
+  printClaimedAt?: Date | string | null
+  printedAt?: Date | string | null
   flavors?: Prisma.OrderItemFlavorUncheckedCreateNestedManyWithoutOrderItemInput
   extras?: Prisma.OrderItemExtraUncheckedCreateNestedManyWithoutOrderItemInput
 }
@@ -382,7 +529,17 @@ export type OrderItemUpdateInput = {
   quantity?: Prisma.IntFieldUpdateOperationsInput | number
   unitPrice?: Prisma.IntFieldUpdateOperationsInput | number
   note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  roundNumber?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  roundClientId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  sentByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  waiterName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  printRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  printClaimId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  printClaimedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  printedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   order?: Prisma.OrderUpdateOneRequiredWithoutItemsNestedInput
+  payment?: Prisma.PosPaymentUpdateOneWithoutItemsNestedInput
   product?: Prisma.ProductUpdateOneWithoutOrderItemsNestedInput
   variant?: Prisma.ProductVariantUpdateOneWithoutOrderItemsNestedInput
   categorySize?: Prisma.CategorySizeUpdateOneWithoutOrderItemsNestedInput
@@ -402,6 +559,16 @@ export type OrderItemUncheckedUpdateInput = {
   quantity?: Prisma.IntFieldUpdateOperationsInput | number
   unitPrice?: Prisma.IntFieldUpdateOperationsInput | number
   note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paymentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  roundNumber?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  roundClientId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  sentByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  waiterName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  printRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  printClaimId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  printClaimedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  printedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   flavors?: Prisma.OrderItemFlavorUncheckedUpdateManyWithoutOrderItemNestedInput
   extras?: Prisma.OrderItemExtraUncheckedUpdateManyWithoutOrderItemNestedInput
 }
@@ -417,6 +584,16 @@ export type OrderItemCreateManyInput = {
   quantity: number
   unitPrice: number
   note?: string | null
+  paymentId?: string | null
+  roundNumber?: number | null
+  roundClientId?: string | null
+  sentAt?: Date | string | null
+  sentByUserId?: string | null
+  waiterName?: string | null
+  printRequestedAt?: Date | string | null
+  printClaimId?: string | null
+  printClaimedAt?: Date | string | null
+  printedAt?: Date | string | null
 }
 
 export type OrderItemUpdateManyMutationInput = {
@@ -425,6 +602,15 @@ export type OrderItemUpdateManyMutationInput = {
   quantity?: Prisma.IntFieldUpdateOperationsInput | number
   unitPrice?: Prisma.IntFieldUpdateOperationsInput | number
   note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  roundNumber?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  roundClientId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  sentByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  waiterName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  printRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  printClaimId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  printClaimedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  printedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type OrderItemUncheckedUpdateManyInput = {
@@ -438,6 +624,16 @@ export type OrderItemUncheckedUpdateManyInput = {
   quantity?: Prisma.IntFieldUpdateOperationsInput | number
   unitPrice?: Prisma.IntFieldUpdateOperationsInput | number
   note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paymentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  roundNumber?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  roundClientId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  sentByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  waiterName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  printRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  printClaimId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  printClaimedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  printedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type OrderItemListRelationFilter = {
@@ -461,11 +657,22 @@ export type OrderItemCountOrderByAggregateInput = {
   quantity?: Prisma.SortOrder
   unitPrice?: Prisma.SortOrder
   note?: Prisma.SortOrder
+  paymentId?: Prisma.SortOrder
+  roundNumber?: Prisma.SortOrder
+  roundClientId?: Prisma.SortOrder
+  sentAt?: Prisma.SortOrder
+  sentByUserId?: Prisma.SortOrder
+  waiterName?: Prisma.SortOrder
+  printRequestedAt?: Prisma.SortOrder
+  printClaimId?: Prisma.SortOrder
+  printClaimedAt?: Prisma.SortOrder
+  printedAt?: Prisma.SortOrder
 }
 
 export type OrderItemAvgOrderByAggregateInput = {
   quantity?: Prisma.SortOrder
   unitPrice?: Prisma.SortOrder
+  roundNumber?: Prisma.SortOrder
 }
 
 export type OrderItemMaxOrderByAggregateInput = {
@@ -479,6 +686,16 @@ export type OrderItemMaxOrderByAggregateInput = {
   quantity?: Prisma.SortOrder
   unitPrice?: Prisma.SortOrder
   note?: Prisma.SortOrder
+  paymentId?: Prisma.SortOrder
+  roundNumber?: Prisma.SortOrder
+  roundClientId?: Prisma.SortOrder
+  sentAt?: Prisma.SortOrder
+  sentByUserId?: Prisma.SortOrder
+  waiterName?: Prisma.SortOrder
+  printRequestedAt?: Prisma.SortOrder
+  printClaimId?: Prisma.SortOrder
+  printClaimedAt?: Prisma.SortOrder
+  printedAt?: Prisma.SortOrder
 }
 
 export type OrderItemMinOrderByAggregateInput = {
@@ -492,11 +709,22 @@ export type OrderItemMinOrderByAggregateInput = {
   quantity?: Prisma.SortOrder
   unitPrice?: Prisma.SortOrder
   note?: Prisma.SortOrder
+  paymentId?: Prisma.SortOrder
+  roundNumber?: Prisma.SortOrder
+  roundClientId?: Prisma.SortOrder
+  sentAt?: Prisma.SortOrder
+  sentByUserId?: Prisma.SortOrder
+  waiterName?: Prisma.SortOrder
+  printRequestedAt?: Prisma.SortOrder
+  printClaimId?: Prisma.SortOrder
+  printClaimedAt?: Prisma.SortOrder
+  printedAt?: Prisma.SortOrder
 }
 
 export type OrderItemSumOrderByAggregateInput = {
   quantity?: Prisma.SortOrder
   unitPrice?: Prisma.SortOrder
+  roundNumber?: Prisma.SortOrder
 }
 
 export type OrderItemScalarRelationFilter = {
@@ -714,6 +942,48 @@ export type OrderItemUncheckedUpdateManyWithoutOrderNestedInput = {
   deleteMany?: Prisma.OrderItemScalarWhereInput | Prisma.OrderItemScalarWhereInput[]
 }
 
+export type OrderItemCreateNestedManyWithoutPaymentInput = {
+  create?: Prisma.XOR<Prisma.OrderItemCreateWithoutPaymentInput, Prisma.OrderItemUncheckedCreateWithoutPaymentInput> | Prisma.OrderItemCreateWithoutPaymentInput[] | Prisma.OrderItemUncheckedCreateWithoutPaymentInput[]
+  connectOrCreate?: Prisma.OrderItemCreateOrConnectWithoutPaymentInput | Prisma.OrderItemCreateOrConnectWithoutPaymentInput[]
+  createMany?: Prisma.OrderItemCreateManyPaymentInputEnvelope
+  connect?: Prisma.OrderItemWhereUniqueInput | Prisma.OrderItemWhereUniqueInput[]
+}
+
+export type OrderItemUncheckedCreateNestedManyWithoutPaymentInput = {
+  create?: Prisma.XOR<Prisma.OrderItemCreateWithoutPaymentInput, Prisma.OrderItemUncheckedCreateWithoutPaymentInput> | Prisma.OrderItemCreateWithoutPaymentInput[] | Prisma.OrderItemUncheckedCreateWithoutPaymentInput[]
+  connectOrCreate?: Prisma.OrderItemCreateOrConnectWithoutPaymentInput | Prisma.OrderItemCreateOrConnectWithoutPaymentInput[]
+  createMany?: Prisma.OrderItemCreateManyPaymentInputEnvelope
+  connect?: Prisma.OrderItemWhereUniqueInput | Prisma.OrderItemWhereUniqueInput[]
+}
+
+export type OrderItemUpdateManyWithoutPaymentNestedInput = {
+  create?: Prisma.XOR<Prisma.OrderItemCreateWithoutPaymentInput, Prisma.OrderItemUncheckedCreateWithoutPaymentInput> | Prisma.OrderItemCreateWithoutPaymentInput[] | Prisma.OrderItemUncheckedCreateWithoutPaymentInput[]
+  connectOrCreate?: Prisma.OrderItemCreateOrConnectWithoutPaymentInput | Prisma.OrderItemCreateOrConnectWithoutPaymentInput[]
+  upsert?: Prisma.OrderItemUpsertWithWhereUniqueWithoutPaymentInput | Prisma.OrderItemUpsertWithWhereUniqueWithoutPaymentInput[]
+  createMany?: Prisma.OrderItemCreateManyPaymentInputEnvelope
+  set?: Prisma.OrderItemWhereUniqueInput | Prisma.OrderItemWhereUniqueInput[]
+  disconnect?: Prisma.OrderItemWhereUniqueInput | Prisma.OrderItemWhereUniqueInput[]
+  delete?: Prisma.OrderItemWhereUniqueInput | Prisma.OrderItemWhereUniqueInput[]
+  connect?: Prisma.OrderItemWhereUniqueInput | Prisma.OrderItemWhereUniqueInput[]
+  update?: Prisma.OrderItemUpdateWithWhereUniqueWithoutPaymentInput | Prisma.OrderItemUpdateWithWhereUniqueWithoutPaymentInput[]
+  updateMany?: Prisma.OrderItemUpdateManyWithWhereWithoutPaymentInput | Prisma.OrderItemUpdateManyWithWhereWithoutPaymentInput[]
+  deleteMany?: Prisma.OrderItemScalarWhereInput | Prisma.OrderItemScalarWhereInput[]
+}
+
+export type OrderItemUncheckedUpdateManyWithoutPaymentNestedInput = {
+  create?: Prisma.XOR<Prisma.OrderItemCreateWithoutPaymentInput, Prisma.OrderItemUncheckedCreateWithoutPaymentInput> | Prisma.OrderItemCreateWithoutPaymentInput[] | Prisma.OrderItemUncheckedCreateWithoutPaymentInput[]
+  connectOrCreate?: Prisma.OrderItemCreateOrConnectWithoutPaymentInput | Prisma.OrderItemCreateOrConnectWithoutPaymentInput[]
+  upsert?: Prisma.OrderItemUpsertWithWhereUniqueWithoutPaymentInput | Prisma.OrderItemUpsertWithWhereUniqueWithoutPaymentInput[]
+  createMany?: Prisma.OrderItemCreateManyPaymentInputEnvelope
+  set?: Prisma.OrderItemWhereUniqueInput | Prisma.OrderItemWhereUniqueInput[]
+  disconnect?: Prisma.OrderItemWhereUniqueInput | Prisma.OrderItemWhereUniqueInput[]
+  delete?: Prisma.OrderItemWhereUniqueInput | Prisma.OrderItemWhereUniqueInput[]
+  connect?: Prisma.OrderItemWhereUniqueInput | Prisma.OrderItemWhereUniqueInput[]
+  update?: Prisma.OrderItemUpdateWithWhereUniqueWithoutPaymentInput | Prisma.OrderItemUpdateWithWhereUniqueWithoutPaymentInput[]
+  updateMany?: Prisma.OrderItemUpdateManyWithWhereWithoutPaymentInput | Prisma.OrderItemUpdateManyWithWhereWithoutPaymentInput[]
+  deleteMany?: Prisma.OrderItemScalarWhereInput | Prisma.OrderItemScalarWhereInput[]
+}
+
 export type OrderItemCreateNestedOneWithoutFlavorsInput = {
   create?: Prisma.XOR<Prisma.OrderItemCreateWithoutFlavorsInput, Prisma.OrderItemUncheckedCreateWithoutFlavorsInput>
   connectOrCreate?: Prisma.OrderItemCreateOrConnectWithoutFlavorsInput
@@ -748,7 +1018,17 @@ export type OrderItemCreateWithoutCategorySizeInput = {
   quantity: number
   unitPrice: number
   note?: string | null
+  roundNumber?: number | null
+  roundClientId?: string | null
+  sentAt?: Date | string | null
+  sentByUserId?: string | null
+  waiterName?: string | null
+  printRequestedAt?: Date | string | null
+  printClaimId?: string | null
+  printClaimedAt?: Date | string | null
+  printedAt?: Date | string | null
   order: Prisma.OrderCreateNestedOneWithoutItemsInput
+  payment?: Prisma.PosPaymentCreateNestedOneWithoutItemsInput
   product?: Prisma.ProductCreateNestedOneWithoutOrderItemsInput
   variant?: Prisma.ProductVariantCreateNestedOneWithoutOrderItemsInput
   categoryCrust?: Prisma.CategoryCrustCreateNestedOneWithoutOrderItemsInput
@@ -766,6 +1046,16 @@ export type OrderItemUncheckedCreateWithoutCategorySizeInput = {
   quantity: number
   unitPrice: number
   note?: string | null
+  paymentId?: string | null
+  roundNumber?: number | null
+  roundClientId?: string | null
+  sentAt?: Date | string | null
+  sentByUserId?: string | null
+  waiterName?: string | null
+  printRequestedAt?: Date | string | null
+  printClaimId?: string | null
+  printClaimedAt?: Date | string | null
+  printedAt?: Date | string | null
   flavors?: Prisma.OrderItemFlavorUncheckedCreateNestedManyWithoutOrderItemInput
   extras?: Prisma.OrderItemExtraUncheckedCreateNestedManyWithoutOrderItemInput
 }
@@ -810,6 +1100,16 @@ export type OrderItemScalarWhereInput = {
   quantity?: Prisma.IntFilter<"OrderItem"> | number
   unitPrice?: Prisma.IntFilter<"OrderItem"> | number
   note?: Prisma.StringNullableFilter<"OrderItem"> | string | null
+  paymentId?: Prisma.StringNullableFilter<"OrderItem"> | string | null
+  roundNumber?: Prisma.IntNullableFilter<"OrderItem"> | number | null
+  roundClientId?: Prisma.StringNullableFilter<"OrderItem"> | string | null
+  sentAt?: Prisma.DateTimeNullableFilter<"OrderItem"> | Date | string | null
+  sentByUserId?: Prisma.StringNullableFilter<"OrderItem"> | string | null
+  waiterName?: Prisma.StringNullableFilter<"OrderItem"> | string | null
+  printRequestedAt?: Prisma.DateTimeNullableFilter<"OrderItem"> | Date | string | null
+  printClaimId?: Prisma.StringNullableFilter<"OrderItem"> | string | null
+  printClaimedAt?: Prisma.DateTimeNullableFilter<"OrderItem"> | Date | string | null
+  printedAt?: Prisma.DateTimeNullableFilter<"OrderItem"> | Date | string | null
 }
 
 export type OrderItemCreateWithoutCategoryCrustInput = {
@@ -818,7 +1118,17 @@ export type OrderItemCreateWithoutCategoryCrustInput = {
   quantity: number
   unitPrice: number
   note?: string | null
+  roundNumber?: number | null
+  roundClientId?: string | null
+  sentAt?: Date | string | null
+  sentByUserId?: string | null
+  waiterName?: string | null
+  printRequestedAt?: Date | string | null
+  printClaimId?: string | null
+  printClaimedAt?: Date | string | null
+  printedAt?: Date | string | null
   order: Prisma.OrderCreateNestedOneWithoutItemsInput
+  payment?: Prisma.PosPaymentCreateNestedOneWithoutItemsInput
   product?: Prisma.ProductCreateNestedOneWithoutOrderItemsInput
   variant?: Prisma.ProductVariantCreateNestedOneWithoutOrderItemsInput
   categorySize?: Prisma.CategorySizeCreateNestedOneWithoutOrderItemsInput
@@ -836,6 +1146,16 @@ export type OrderItemUncheckedCreateWithoutCategoryCrustInput = {
   quantity: number
   unitPrice: number
   note?: string | null
+  paymentId?: string | null
+  roundNumber?: number | null
+  roundClientId?: string | null
+  sentAt?: Date | string | null
+  sentByUserId?: string | null
+  waiterName?: string | null
+  printRequestedAt?: Date | string | null
+  printClaimId?: string | null
+  printClaimedAt?: Date | string | null
+  printedAt?: Date | string | null
   flavors?: Prisma.OrderItemFlavorUncheckedCreateNestedManyWithoutOrderItemInput
   extras?: Prisma.OrderItemExtraUncheckedCreateNestedManyWithoutOrderItemInput
 }
@@ -872,7 +1192,17 @@ export type OrderItemCreateWithoutProductInput = {
   quantity: number
   unitPrice: number
   note?: string | null
+  roundNumber?: number | null
+  roundClientId?: string | null
+  sentAt?: Date | string | null
+  sentByUserId?: string | null
+  waiterName?: string | null
+  printRequestedAt?: Date | string | null
+  printClaimId?: string | null
+  printClaimedAt?: Date | string | null
+  printedAt?: Date | string | null
   order: Prisma.OrderCreateNestedOneWithoutItemsInput
+  payment?: Prisma.PosPaymentCreateNestedOneWithoutItemsInput
   variant?: Prisma.ProductVariantCreateNestedOneWithoutOrderItemsInput
   categorySize?: Prisma.CategorySizeCreateNestedOneWithoutOrderItemsInput
   categoryCrust?: Prisma.CategoryCrustCreateNestedOneWithoutOrderItemsInput
@@ -890,6 +1220,16 @@ export type OrderItemUncheckedCreateWithoutProductInput = {
   quantity: number
   unitPrice: number
   note?: string | null
+  paymentId?: string | null
+  roundNumber?: number | null
+  roundClientId?: string | null
+  sentAt?: Date | string | null
+  sentByUserId?: string | null
+  waiterName?: string | null
+  printRequestedAt?: Date | string | null
+  printClaimId?: string | null
+  printClaimedAt?: Date | string | null
+  printedAt?: Date | string | null
   flavors?: Prisma.OrderItemFlavorUncheckedCreateNestedManyWithoutOrderItemInput
   extras?: Prisma.OrderItemExtraUncheckedCreateNestedManyWithoutOrderItemInput
 }
@@ -926,7 +1266,17 @@ export type OrderItemCreateWithoutVariantInput = {
   quantity: number
   unitPrice: number
   note?: string | null
+  roundNumber?: number | null
+  roundClientId?: string | null
+  sentAt?: Date | string | null
+  sentByUserId?: string | null
+  waiterName?: string | null
+  printRequestedAt?: Date | string | null
+  printClaimId?: string | null
+  printClaimedAt?: Date | string | null
+  printedAt?: Date | string | null
   order: Prisma.OrderCreateNestedOneWithoutItemsInput
+  payment?: Prisma.PosPaymentCreateNestedOneWithoutItemsInput
   product?: Prisma.ProductCreateNestedOneWithoutOrderItemsInput
   categorySize?: Prisma.CategorySizeCreateNestedOneWithoutOrderItemsInput
   categoryCrust?: Prisma.CategoryCrustCreateNestedOneWithoutOrderItemsInput
@@ -944,6 +1294,16 @@ export type OrderItemUncheckedCreateWithoutVariantInput = {
   quantity: number
   unitPrice: number
   note?: string | null
+  paymentId?: string | null
+  roundNumber?: number | null
+  roundClientId?: string | null
+  sentAt?: Date | string | null
+  sentByUserId?: string | null
+  waiterName?: string | null
+  printRequestedAt?: Date | string | null
+  printClaimId?: string | null
+  printClaimedAt?: Date | string | null
+  printedAt?: Date | string | null
   flavors?: Prisma.OrderItemFlavorUncheckedCreateNestedManyWithoutOrderItemInput
   extras?: Prisma.OrderItemExtraUncheckedCreateNestedManyWithoutOrderItemInput
 }
@@ -980,6 +1340,16 @@ export type OrderItemCreateWithoutOrderInput = {
   quantity: number
   unitPrice: number
   note?: string | null
+  roundNumber?: number | null
+  roundClientId?: string | null
+  sentAt?: Date | string | null
+  sentByUserId?: string | null
+  waiterName?: string | null
+  printRequestedAt?: Date | string | null
+  printClaimId?: string | null
+  printClaimedAt?: Date | string | null
+  printedAt?: Date | string | null
+  payment?: Prisma.PosPaymentCreateNestedOneWithoutItemsInput
   product?: Prisma.ProductCreateNestedOneWithoutOrderItemsInput
   variant?: Prisma.ProductVariantCreateNestedOneWithoutOrderItemsInput
   categorySize?: Prisma.CategorySizeCreateNestedOneWithoutOrderItemsInput
@@ -998,6 +1368,16 @@ export type OrderItemUncheckedCreateWithoutOrderInput = {
   quantity: number
   unitPrice: number
   note?: string | null
+  paymentId?: string | null
+  roundNumber?: number | null
+  roundClientId?: string | null
+  sentAt?: Date | string | null
+  sentByUserId?: string | null
+  waiterName?: string | null
+  printRequestedAt?: Date | string | null
+  printClaimId?: string | null
+  printClaimedAt?: Date | string | null
+  printedAt?: Date | string | null
   flavors?: Prisma.OrderItemFlavorUncheckedCreateNestedManyWithoutOrderItemInput
   extras?: Prisma.OrderItemExtraUncheckedCreateNestedManyWithoutOrderItemInput
 }
@@ -1028,13 +1408,97 @@ export type OrderItemUpdateManyWithWhereWithoutOrderInput = {
   data: Prisma.XOR<Prisma.OrderItemUpdateManyMutationInput, Prisma.OrderItemUncheckedUpdateManyWithoutOrderInput>
 }
 
+export type OrderItemCreateWithoutPaymentInput = {
+  id?: string
+  name?: string | null
+  quantity: number
+  unitPrice: number
+  note?: string | null
+  roundNumber?: number | null
+  roundClientId?: string | null
+  sentAt?: Date | string | null
+  sentByUserId?: string | null
+  waiterName?: string | null
+  printRequestedAt?: Date | string | null
+  printClaimId?: string | null
+  printClaimedAt?: Date | string | null
+  printedAt?: Date | string | null
+  order: Prisma.OrderCreateNestedOneWithoutItemsInput
+  product?: Prisma.ProductCreateNestedOneWithoutOrderItemsInput
+  variant?: Prisma.ProductVariantCreateNestedOneWithoutOrderItemsInput
+  categorySize?: Prisma.CategorySizeCreateNestedOneWithoutOrderItemsInput
+  categoryCrust?: Prisma.CategoryCrustCreateNestedOneWithoutOrderItemsInput
+  flavors?: Prisma.OrderItemFlavorCreateNestedManyWithoutOrderItemInput
+  extras?: Prisma.OrderItemExtraCreateNestedManyWithoutOrderItemInput
+}
+
+export type OrderItemUncheckedCreateWithoutPaymentInput = {
+  id?: string
+  orderId: string
+  productId?: string | null
+  name?: string | null
+  variantId?: string | null
+  categorySizeId?: string | null
+  categoryCrustId?: string | null
+  quantity: number
+  unitPrice: number
+  note?: string | null
+  roundNumber?: number | null
+  roundClientId?: string | null
+  sentAt?: Date | string | null
+  sentByUserId?: string | null
+  waiterName?: string | null
+  printRequestedAt?: Date | string | null
+  printClaimId?: string | null
+  printClaimedAt?: Date | string | null
+  printedAt?: Date | string | null
+  flavors?: Prisma.OrderItemFlavorUncheckedCreateNestedManyWithoutOrderItemInput
+  extras?: Prisma.OrderItemExtraUncheckedCreateNestedManyWithoutOrderItemInput
+}
+
+export type OrderItemCreateOrConnectWithoutPaymentInput = {
+  where: Prisma.OrderItemWhereUniqueInput
+  create: Prisma.XOR<Prisma.OrderItemCreateWithoutPaymentInput, Prisma.OrderItemUncheckedCreateWithoutPaymentInput>
+}
+
+export type OrderItemCreateManyPaymentInputEnvelope = {
+  data: Prisma.OrderItemCreateManyPaymentInput | Prisma.OrderItemCreateManyPaymentInput[]
+  skipDuplicates?: boolean
+}
+
+export type OrderItemUpsertWithWhereUniqueWithoutPaymentInput = {
+  where: Prisma.OrderItemWhereUniqueInput
+  update: Prisma.XOR<Prisma.OrderItemUpdateWithoutPaymentInput, Prisma.OrderItemUncheckedUpdateWithoutPaymentInput>
+  create: Prisma.XOR<Prisma.OrderItemCreateWithoutPaymentInput, Prisma.OrderItemUncheckedCreateWithoutPaymentInput>
+}
+
+export type OrderItemUpdateWithWhereUniqueWithoutPaymentInput = {
+  where: Prisma.OrderItemWhereUniqueInput
+  data: Prisma.XOR<Prisma.OrderItemUpdateWithoutPaymentInput, Prisma.OrderItemUncheckedUpdateWithoutPaymentInput>
+}
+
+export type OrderItemUpdateManyWithWhereWithoutPaymentInput = {
+  where: Prisma.OrderItemScalarWhereInput
+  data: Prisma.XOR<Prisma.OrderItemUpdateManyMutationInput, Prisma.OrderItemUncheckedUpdateManyWithoutPaymentInput>
+}
+
 export type OrderItemCreateWithoutFlavorsInput = {
   id?: string
   name?: string | null
   quantity: number
   unitPrice: number
   note?: string | null
+  roundNumber?: number | null
+  roundClientId?: string | null
+  sentAt?: Date | string | null
+  sentByUserId?: string | null
+  waiterName?: string | null
+  printRequestedAt?: Date | string | null
+  printClaimId?: string | null
+  printClaimedAt?: Date | string | null
+  printedAt?: Date | string | null
   order: Prisma.OrderCreateNestedOneWithoutItemsInput
+  payment?: Prisma.PosPaymentCreateNestedOneWithoutItemsInput
   product?: Prisma.ProductCreateNestedOneWithoutOrderItemsInput
   variant?: Prisma.ProductVariantCreateNestedOneWithoutOrderItemsInput
   categorySize?: Prisma.CategorySizeCreateNestedOneWithoutOrderItemsInput
@@ -1053,6 +1517,16 @@ export type OrderItemUncheckedCreateWithoutFlavorsInput = {
   quantity: number
   unitPrice: number
   note?: string | null
+  paymentId?: string | null
+  roundNumber?: number | null
+  roundClientId?: string | null
+  sentAt?: Date | string | null
+  sentByUserId?: string | null
+  waiterName?: string | null
+  printRequestedAt?: Date | string | null
+  printClaimId?: string | null
+  printClaimedAt?: Date | string | null
+  printedAt?: Date | string | null
   extras?: Prisma.OrderItemExtraUncheckedCreateNestedManyWithoutOrderItemInput
 }
 
@@ -1078,7 +1552,17 @@ export type OrderItemUpdateWithoutFlavorsInput = {
   quantity?: Prisma.IntFieldUpdateOperationsInput | number
   unitPrice?: Prisma.IntFieldUpdateOperationsInput | number
   note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  roundNumber?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  roundClientId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  sentByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  waiterName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  printRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  printClaimId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  printClaimedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  printedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   order?: Prisma.OrderUpdateOneRequiredWithoutItemsNestedInput
+  payment?: Prisma.PosPaymentUpdateOneWithoutItemsNestedInput
   product?: Prisma.ProductUpdateOneWithoutOrderItemsNestedInput
   variant?: Prisma.ProductVariantUpdateOneWithoutOrderItemsNestedInput
   categorySize?: Prisma.CategorySizeUpdateOneWithoutOrderItemsNestedInput
@@ -1097,6 +1581,16 @@ export type OrderItemUncheckedUpdateWithoutFlavorsInput = {
   quantity?: Prisma.IntFieldUpdateOperationsInput | number
   unitPrice?: Prisma.IntFieldUpdateOperationsInput | number
   note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paymentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  roundNumber?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  roundClientId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  sentByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  waiterName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  printRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  printClaimId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  printClaimedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  printedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   extras?: Prisma.OrderItemExtraUncheckedUpdateManyWithoutOrderItemNestedInput
 }
 
@@ -1106,7 +1600,17 @@ export type OrderItemCreateWithoutExtrasInput = {
   quantity: number
   unitPrice: number
   note?: string | null
+  roundNumber?: number | null
+  roundClientId?: string | null
+  sentAt?: Date | string | null
+  sentByUserId?: string | null
+  waiterName?: string | null
+  printRequestedAt?: Date | string | null
+  printClaimId?: string | null
+  printClaimedAt?: Date | string | null
+  printedAt?: Date | string | null
   order: Prisma.OrderCreateNestedOneWithoutItemsInput
+  payment?: Prisma.PosPaymentCreateNestedOneWithoutItemsInput
   product?: Prisma.ProductCreateNestedOneWithoutOrderItemsInput
   variant?: Prisma.ProductVariantCreateNestedOneWithoutOrderItemsInput
   categorySize?: Prisma.CategorySizeCreateNestedOneWithoutOrderItemsInput
@@ -1125,6 +1629,16 @@ export type OrderItemUncheckedCreateWithoutExtrasInput = {
   quantity: number
   unitPrice: number
   note?: string | null
+  paymentId?: string | null
+  roundNumber?: number | null
+  roundClientId?: string | null
+  sentAt?: Date | string | null
+  sentByUserId?: string | null
+  waiterName?: string | null
+  printRequestedAt?: Date | string | null
+  printClaimId?: string | null
+  printClaimedAt?: Date | string | null
+  printedAt?: Date | string | null
   flavors?: Prisma.OrderItemFlavorUncheckedCreateNestedManyWithoutOrderItemInput
 }
 
@@ -1150,7 +1664,17 @@ export type OrderItemUpdateWithoutExtrasInput = {
   quantity?: Prisma.IntFieldUpdateOperationsInput | number
   unitPrice?: Prisma.IntFieldUpdateOperationsInput | number
   note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  roundNumber?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  roundClientId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  sentByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  waiterName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  printRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  printClaimId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  printClaimedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  printedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   order?: Prisma.OrderUpdateOneRequiredWithoutItemsNestedInput
+  payment?: Prisma.PosPaymentUpdateOneWithoutItemsNestedInput
   product?: Prisma.ProductUpdateOneWithoutOrderItemsNestedInput
   variant?: Prisma.ProductVariantUpdateOneWithoutOrderItemsNestedInput
   categorySize?: Prisma.CategorySizeUpdateOneWithoutOrderItemsNestedInput
@@ -1169,6 +1693,16 @@ export type OrderItemUncheckedUpdateWithoutExtrasInput = {
   quantity?: Prisma.IntFieldUpdateOperationsInput | number
   unitPrice?: Prisma.IntFieldUpdateOperationsInput | number
   note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paymentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  roundNumber?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  roundClientId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  sentByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  waiterName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  printRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  printClaimId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  printClaimedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  printedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   flavors?: Prisma.OrderItemFlavorUncheckedUpdateManyWithoutOrderItemNestedInput
 }
 
@@ -1182,6 +1716,16 @@ export type OrderItemCreateManyCategorySizeInput = {
   quantity: number
   unitPrice: number
   note?: string | null
+  paymentId?: string | null
+  roundNumber?: number | null
+  roundClientId?: string | null
+  sentAt?: Date | string | null
+  sentByUserId?: string | null
+  waiterName?: string | null
+  printRequestedAt?: Date | string | null
+  printClaimId?: string | null
+  printClaimedAt?: Date | string | null
+  printedAt?: Date | string | null
 }
 
 export type OrderItemUpdateWithoutCategorySizeInput = {
@@ -1190,7 +1734,17 @@ export type OrderItemUpdateWithoutCategorySizeInput = {
   quantity?: Prisma.IntFieldUpdateOperationsInput | number
   unitPrice?: Prisma.IntFieldUpdateOperationsInput | number
   note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  roundNumber?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  roundClientId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  sentByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  waiterName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  printRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  printClaimId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  printClaimedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  printedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   order?: Prisma.OrderUpdateOneRequiredWithoutItemsNestedInput
+  payment?: Prisma.PosPaymentUpdateOneWithoutItemsNestedInput
   product?: Prisma.ProductUpdateOneWithoutOrderItemsNestedInput
   variant?: Prisma.ProductVariantUpdateOneWithoutOrderItemsNestedInput
   categoryCrust?: Prisma.CategoryCrustUpdateOneWithoutOrderItemsNestedInput
@@ -1208,6 +1762,16 @@ export type OrderItemUncheckedUpdateWithoutCategorySizeInput = {
   quantity?: Prisma.IntFieldUpdateOperationsInput | number
   unitPrice?: Prisma.IntFieldUpdateOperationsInput | number
   note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paymentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  roundNumber?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  roundClientId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  sentByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  waiterName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  printRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  printClaimId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  printClaimedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  printedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   flavors?: Prisma.OrderItemFlavorUncheckedUpdateManyWithoutOrderItemNestedInput
   extras?: Prisma.OrderItemExtraUncheckedUpdateManyWithoutOrderItemNestedInput
 }
@@ -1222,6 +1786,16 @@ export type OrderItemUncheckedUpdateManyWithoutCategorySizeInput = {
   quantity?: Prisma.IntFieldUpdateOperationsInput | number
   unitPrice?: Prisma.IntFieldUpdateOperationsInput | number
   note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paymentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  roundNumber?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  roundClientId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  sentByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  waiterName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  printRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  printClaimId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  printClaimedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  printedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type OrderItemCreateManyCategoryCrustInput = {
@@ -1234,6 +1808,16 @@ export type OrderItemCreateManyCategoryCrustInput = {
   quantity: number
   unitPrice: number
   note?: string | null
+  paymentId?: string | null
+  roundNumber?: number | null
+  roundClientId?: string | null
+  sentAt?: Date | string | null
+  sentByUserId?: string | null
+  waiterName?: string | null
+  printRequestedAt?: Date | string | null
+  printClaimId?: string | null
+  printClaimedAt?: Date | string | null
+  printedAt?: Date | string | null
 }
 
 export type OrderItemUpdateWithoutCategoryCrustInput = {
@@ -1242,7 +1826,17 @@ export type OrderItemUpdateWithoutCategoryCrustInput = {
   quantity?: Prisma.IntFieldUpdateOperationsInput | number
   unitPrice?: Prisma.IntFieldUpdateOperationsInput | number
   note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  roundNumber?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  roundClientId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  sentByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  waiterName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  printRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  printClaimId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  printClaimedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  printedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   order?: Prisma.OrderUpdateOneRequiredWithoutItemsNestedInput
+  payment?: Prisma.PosPaymentUpdateOneWithoutItemsNestedInput
   product?: Prisma.ProductUpdateOneWithoutOrderItemsNestedInput
   variant?: Prisma.ProductVariantUpdateOneWithoutOrderItemsNestedInput
   categorySize?: Prisma.CategorySizeUpdateOneWithoutOrderItemsNestedInput
@@ -1260,6 +1854,16 @@ export type OrderItemUncheckedUpdateWithoutCategoryCrustInput = {
   quantity?: Prisma.IntFieldUpdateOperationsInput | number
   unitPrice?: Prisma.IntFieldUpdateOperationsInput | number
   note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paymentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  roundNumber?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  roundClientId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  sentByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  waiterName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  printRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  printClaimId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  printClaimedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  printedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   flavors?: Prisma.OrderItemFlavorUncheckedUpdateManyWithoutOrderItemNestedInput
   extras?: Prisma.OrderItemExtraUncheckedUpdateManyWithoutOrderItemNestedInput
 }
@@ -1274,6 +1878,16 @@ export type OrderItemUncheckedUpdateManyWithoutCategoryCrustInput = {
   quantity?: Prisma.IntFieldUpdateOperationsInput | number
   unitPrice?: Prisma.IntFieldUpdateOperationsInput | number
   note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paymentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  roundNumber?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  roundClientId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  sentByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  waiterName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  printRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  printClaimId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  printClaimedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  printedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type OrderItemCreateManyProductInput = {
@@ -1286,6 +1900,16 @@ export type OrderItemCreateManyProductInput = {
   quantity: number
   unitPrice: number
   note?: string | null
+  paymentId?: string | null
+  roundNumber?: number | null
+  roundClientId?: string | null
+  sentAt?: Date | string | null
+  sentByUserId?: string | null
+  waiterName?: string | null
+  printRequestedAt?: Date | string | null
+  printClaimId?: string | null
+  printClaimedAt?: Date | string | null
+  printedAt?: Date | string | null
 }
 
 export type OrderItemUpdateWithoutProductInput = {
@@ -1294,7 +1918,17 @@ export type OrderItemUpdateWithoutProductInput = {
   quantity?: Prisma.IntFieldUpdateOperationsInput | number
   unitPrice?: Prisma.IntFieldUpdateOperationsInput | number
   note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  roundNumber?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  roundClientId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  sentByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  waiterName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  printRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  printClaimId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  printClaimedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  printedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   order?: Prisma.OrderUpdateOneRequiredWithoutItemsNestedInput
+  payment?: Prisma.PosPaymentUpdateOneWithoutItemsNestedInput
   variant?: Prisma.ProductVariantUpdateOneWithoutOrderItemsNestedInput
   categorySize?: Prisma.CategorySizeUpdateOneWithoutOrderItemsNestedInput
   categoryCrust?: Prisma.CategoryCrustUpdateOneWithoutOrderItemsNestedInput
@@ -1312,6 +1946,16 @@ export type OrderItemUncheckedUpdateWithoutProductInput = {
   quantity?: Prisma.IntFieldUpdateOperationsInput | number
   unitPrice?: Prisma.IntFieldUpdateOperationsInput | number
   note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paymentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  roundNumber?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  roundClientId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  sentByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  waiterName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  printRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  printClaimId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  printClaimedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  printedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   flavors?: Prisma.OrderItemFlavorUncheckedUpdateManyWithoutOrderItemNestedInput
   extras?: Prisma.OrderItemExtraUncheckedUpdateManyWithoutOrderItemNestedInput
 }
@@ -1326,6 +1970,16 @@ export type OrderItemUncheckedUpdateManyWithoutProductInput = {
   quantity?: Prisma.IntFieldUpdateOperationsInput | number
   unitPrice?: Prisma.IntFieldUpdateOperationsInput | number
   note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paymentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  roundNumber?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  roundClientId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  sentByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  waiterName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  printRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  printClaimId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  printClaimedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  printedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type OrderItemCreateManyVariantInput = {
@@ -1338,6 +1992,16 @@ export type OrderItemCreateManyVariantInput = {
   quantity: number
   unitPrice: number
   note?: string | null
+  paymentId?: string | null
+  roundNumber?: number | null
+  roundClientId?: string | null
+  sentAt?: Date | string | null
+  sentByUserId?: string | null
+  waiterName?: string | null
+  printRequestedAt?: Date | string | null
+  printClaimId?: string | null
+  printClaimedAt?: Date | string | null
+  printedAt?: Date | string | null
 }
 
 export type OrderItemUpdateWithoutVariantInput = {
@@ -1346,7 +2010,17 @@ export type OrderItemUpdateWithoutVariantInput = {
   quantity?: Prisma.IntFieldUpdateOperationsInput | number
   unitPrice?: Prisma.IntFieldUpdateOperationsInput | number
   note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  roundNumber?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  roundClientId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  sentByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  waiterName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  printRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  printClaimId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  printClaimedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  printedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   order?: Prisma.OrderUpdateOneRequiredWithoutItemsNestedInput
+  payment?: Prisma.PosPaymentUpdateOneWithoutItemsNestedInput
   product?: Prisma.ProductUpdateOneWithoutOrderItemsNestedInput
   categorySize?: Prisma.CategorySizeUpdateOneWithoutOrderItemsNestedInput
   categoryCrust?: Prisma.CategoryCrustUpdateOneWithoutOrderItemsNestedInput
@@ -1364,6 +2038,16 @@ export type OrderItemUncheckedUpdateWithoutVariantInput = {
   quantity?: Prisma.IntFieldUpdateOperationsInput | number
   unitPrice?: Prisma.IntFieldUpdateOperationsInput | number
   note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paymentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  roundNumber?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  roundClientId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  sentByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  waiterName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  printRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  printClaimId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  printClaimedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  printedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   flavors?: Prisma.OrderItemFlavorUncheckedUpdateManyWithoutOrderItemNestedInput
   extras?: Prisma.OrderItemExtraUncheckedUpdateManyWithoutOrderItemNestedInput
 }
@@ -1378,6 +2062,16 @@ export type OrderItemUncheckedUpdateManyWithoutVariantInput = {
   quantity?: Prisma.IntFieldUpdateOperationsInput | number
   unitPrice?: Prisma.IntFieldUpdateOperationsInput | number
   note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paymentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  roundNumber?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  roundClientId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  sentByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  waiterName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  printRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  printClaimId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  printClaimedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  printedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type OrderItemCreateManyOrderInput = {
@@ -1390,6 +2084,16 @@ export type OrderItemCreateManyOrderInput = {
   quantity: number
   unitPrice: number
   note?: string | null
+  paymentId?: string | null
+  roundNumber?: number | null
+  roundClientId?: string | null
+  sentAt?: Date | string | null
+  sentByUserId?: string | null
+  waiterName?: string | null
+  printRequestedAt?: Date | string | null
+  printClaimId?: string | null
+  printClaimedAt?: Date | string | null
+  printedAt?: Date | string | null
 }
 
 export type OrderItemUpdateWithoutOrderInput = {
@@ -1398,6 +2102,16 @@ export type OrderItemUpdateWithoutOrderInput = {
   quantity?: Prisma.IntFieldUpdateOperationsInput | number
   unitPrice?: Prisma.IntFieldUpdateOperationsInput | number
   note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  roundNumber?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  roundClientId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  sentByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  waiterName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  printRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  printClaimId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  printClaimedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  printedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  payment?: Prisma.PosPaymentUpdateOneWithoutItemsNestedInput
   product?: Prisma.ProductUpdateOneWithoutOrderItemsNestedInput
   variant?: Prisma.ProductVariantUpdateOneWithoutOrderItemsNestedInput
   categorySize?: Prisma.CategorySizeUpdateOneWithoutOrderItemsNestedInput
@@ -1416,6 +2130,16 @@ export type OrderItemUncheckedUpdateWithoutOrderInput = {
   quantity?: Prisma.IntFieldUpdateOperationsInput | number
   unitPrice?: Prisma.IntFieldUpdateOperationsInput | number
   note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paymentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  roundNumber?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  roundClientId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  sentByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  waiterName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  printRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  printClaimId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  printClaimedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  printedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   flavors?: Prisma.OrderItemFlavorUncheckedUpdateManyWithoutOrderItemNestedInput
   extras?: Prisma.OrderItemExtraUncheckedUpdateManyWithoutOrderItemNestedInput
 }
@@ -1430,6 +2154,108 @@ export type OrderItemUncheckedUpdateManyWithoutOrderInput = {
   quantity?: Prisma.IntFieldUpdateOperationsInput | number
   unitPrice?: Prisma.IntFieldUpdateOperationsInput | number
   note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paymentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  roundNumber?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  roundClientId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  sentByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  waiterName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  printRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  printClaimId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  printClaimedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  printedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+}
+
+export type OrderItemCreateManyPaymentInput = {
+  id?: string
+  orderId: string
+  productId?: string | null
+  name?: string | null
+  variantId?: string | null
+  categorySizeId?: string | null
+  categoryCrustId?: string | null
+  quantity: number
+  unitPrice: number
+  note?: string | null
+  roundNumber?: number | null
+  roundClientId?: string | null
+  sentAt?: Date | string | null
+  sentByUserId?: string | null
+  waiterName?: string | null
+  printRequestedAt?: Date | string | null
+  printClaimId?: string | null
+  printClaimedAt?: Date | string | null
+  printedAt?: Date | string | null
+}
+
+export type OrderItemUpdateWithoutPaymentInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  quantity?: Prisma.IntFieldUpdateOperationsInput | number
+  unitPrice?: Prisma.IntFieldUpdateOperationsInput | number
+  note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  roundNumber?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  roundClientId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  sentByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  waiterName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  printRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  printClaimId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  printClaimedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  printedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  order?: Prisma.OrderUpdateOneRequiredWithoutItemsNestedInput
+  product?: Prisma.ProductUpdateOneWithoutOrderItemsNestedInput
+  variant?: Prisma.ProductVariantUpdateOneWithoutOrderItemsNestedInput
+  categorySize?: Prisma.CategorySizeUpdateOneWithoutOrderItemsNestedInput
+  categoryCrust?: Prisma.CategoryCrustUpdateOneWithoutOrderItemsNestedInput
+  flavors?: Prisma.OrderItemFlavorUpdateManyWithoutOrderItemNestedInput
+  extras?: Prisma.OrderItemExtraUpdateManyWithoutOrderItemNestedInput
+}
+
+export type OrderItemUncheckedUpdateWithoutPaymentInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  orderId?: Prisma.StringFieldUpdateOperationsInput | string
+  productId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  variantId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  categorySizeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  categoryCrustId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  quantity?: Prisma.IntFieldUpdateOperationsInput | number
+  unitPrice?: Prisma.IntFieldUpdateOperationsInput | number
+  note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  roundNumber?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  roundClientId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  sentByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  waiterName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  printRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  printClaimId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  printClaimedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  printedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  flavors?: Prisma.OrderItemFlavorUncheckedUpdateManyWithoutOrderItemNestedInput
+  extras?: Prisma.OrderItemExtraUncheckedUpdateManyWithoutOrderItemNestedInput
+}
+
+export type OrderItemUncheckedUpdateManyWithoutPaymentInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  orderId?: Prisma.StringFieldUpdateOperationsInput | string
+  productId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  variantId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  categorySizeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  categoryCrustId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  quantity?: Prisma.IntFieldUpdateOperationsInput | number
+  unitPrice?: Prisma.IntFieldUpdateOperationsInput | number
+  note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  roundNumber?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  roundClientId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  sentByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  waiterName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  printRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  printClaimId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  printClaimedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  printedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 
@@ -1483,7 +2309,18 @@ export type OrderItemSelect<ExtArgs extends runtime.Types.Extensions.InternalArg
   quantity?: boolean
   unitPrice?: boolean
   note?: boolean
+  paymentId?: boolean
+  roundNumber?: boolean
+  roundClientId?: boolean
+  sentAt?: boolean
+  sentByUserId?: boolean
+  waiterName?: boolean
+  printRequestedAt?: boolean
+  printClaimId?: boolean
+  printClaimedAt?: boolean
+  printedAt?: boolean
   order?: boolean | Prisma.OrderDefaultArgs<ExtArgs>
+  payment?: boolean | Prisma.OrderItem$paymentArgs<ExtArgs>
   product?: boolean | Prisma.OrderItem$productArgs<ExtArgs>
   variant?: boolean | Prisma.OrderItem$variantArgs<ExtArgs>
   categorySize?: boolean | Prisma.OrderItem$categorySizeArgs<ExtArgs>
@@ -1504,7 +2341,18 @@ export type OrderItemSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Ext
   quantity?: boolean
   unitPrice?: boolean
   note?: boolean
+  paymentId?: boolean
+  roundNumber?: boolean
+  roundClientId?: boolean
+  sentAt?: boolean
+  sentByUserId?: boolean
+  waiterName?: boolean
+  printRequestedAt?: boolean
+  printClaimId?: boolean
+  printClaimedAt?: boolean
+  printedAt?: boolean
   order?: boolean | Prisma.OrderDefaultArgs<ExtArgs>
+  payment?: boolean | Prisma.OrderItem$paymentArgs<ExtArgs>
   product?: boolean | Prisma.OrderItem$productArgs<ExtArgs>
   variant?: boolean | Prisma.OrderItem$variantArgs<ExtArgs>
   categorySize?: boolean | Prisma.OrderItem$categorySizeArgs<ExtArgs>
@@ -1522,7 +2370,18 @@ export type OrderItemSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Ext
   quantity?: boolean
   unitPrice?: boolean
   note?: boolean
+  paymentId?: boolean
+  roundNumber?: boolean
+  roundClientId?: boolean
+  sentAt?: boolean
+  sentByUserId?: boolean
+  waiterName?: boolean
+  printRequestedAt?: boolean
+  printClaimId?: boolean
+  printClaimedAt?: boolean
+  printedAt?: boolean
   order?: boolean | Prisma.OrderDefaultArgs<ExtArgs>
+  payment?: boolean | Prisma.OrderItem$paymentArgs<ExtArgs>
   product?: boolean | Prisma.OrderItem$productArgs<ExtArgs>
   variant?: boolean | Prisma.OrderItem$variantArgs<ExtArgs>
   categorySize?: boolean | Prisma.OrderItem$categorySizeArgs<ExtArgs>
@@ -1540,11 +2399,22 @@ export type OrderItemSelectScalar = {
   quantity?: boolean
   unitPrice?: boolean
   note?: boolean
+  paymentId?: boolean
+  roundNumber?: boolean
+  roundClientId?: boolean
+  sentAt?: boolean
+  sentByUserId?: boolean
+  waiterName?: boolean
+  printRequestedAt?: boolean
+  printClaimId?: boolean
+  printClaimedAt?: boolean
+  printedAt?: boolean
 }
 
-export type OrderItemOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "orderId" | "productId" | "name" | "variantId" | "categorySizeId" | "categoryCrustId" | "quantity" | "unitPrice" | "note", ExtArgs["result"]["orderItem"]>
+export type OrderItemOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "orderId" | "productId" | "name" | "variantId" | "categorySizeId" | "categoryCrustId" | "quantity" | "unitPrice" | "note" | "paymentId" | "roundNumber" | "roundClientId" | "sentAt" | "sentByUserId" | "waiterName" | "printRequestedAt" | "printClaimId" | "printClaimedAt" | "printedAt", ExtArgs["result"]["orderItem"]>
 export type OrderItemInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   order?: boolean | Prisma.OrderDefaultArgs<ExtArgs>
+  payment?: boolean | Prisma.OrderItem$paymentArgs<ExtArgs>
   product?: boolean | Prisma.OrderItem$productArgs<ExtArgs>
   variant?: boolean | Prisma.OrderItem$variantArgs<ExtArgs>
   categorySize?: boolean | Prisma.OrderItem$categorySizeArgs<ExtArgs>
@@ -1555,6 +2425,7 @@ export type OrderItemInclude<ExtArgs extends runtime.Types.Extensions.InternalAr
 }
 export type OrderItemIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   order?: boolean | Prisma.OrderDefaultArgs<ExtArgs>
+  payment?: boolean | Prisma.OrderItem$paymentArgs<ExtArgs>
   product?: boolean | Prisma.OrderItem$productArgs<ExtArgs>
   variant?: boolean | Prisma.OrderItem$variantArgs<ExtArgs>
   categorySize?: boolean | Prisma.OrderItem$categorySizeArgs<ExtArgs>
@@ -1562,6 +2433,7 @@ export type OrderItemIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Ex
 }
 export type OrderItemIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   order?: boolean | Prisma.OrderDefaultArgs<ExtArgs>
+  payment?: boolean | Prisma.OrderItem$paymentArgs<ExtArgs>
   product?: boolean | Prisma.OrderItem$productArgs<ExtArgs>
   variant?: boolean | Prisma.OrderItem$variantArgs<ExtArgs>
   categorySize?: boolean | Prisma.OrderItem$categorySizeArgs<ExtArgs>
@@ -1572,6 +2444,7 @@ export type $OrderItemPayload<ExtArgs extends runtime.Types.Extensions.InternalA
   name: "OrderItem"
   objects: {
     order: Prisma.$OrderPayload<ExtArgs>
+    payment: Prisma.$PosPaymentPayload<ExtArgs> | null
     product: Prisma.$ProductPayload<ExtArgs> | null
     variant: Prisma.$ProductVariantPayload<ExtArgs> | null
     categorySize: Prisma.$CategorySizePayload<ExtArgs> | null
@@ -1590,6 +2463,16 @@ export type $OrderItemPayload<ExtArgs extends runtime.Types.Extensions.InternalA
     quantity: number
     unitPrice: number
     note: string | null
+    paymentId: string | null
+    roundNumber: number | null
+    roundClientId: string | null
+    sentAt: Date | null
+    sentByUserId: string | null
+    waiterName: string | null
+    printRequestedAt: Date | null
+    printClaimId: string | null
+    printClaimedAt: Date | null
+    printedAt: Date | null
   }, ExtArgs["result"]["orderItem"]>
   composites: {}
 }
@@ -1985,6 +2868,7 @@ readonly fields: OrderItemFieldRefs;
 export interface Prisma__OrderItemClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   order<T extends Prisma.OrderDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.OrderDefaultArgs<ExtArgs>>): Prisma.Prisma__OrderClient<runtime.Types.Result.GetResult<Prisma.$OrderPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  payment<T extends Prisma.OrderItem$paymentArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.OrderItem$paymentArgs<ExtArgs>>): Prisma.Prisma__PosPaymentClient<runtime.Types.Result.GetResult<Prisma.$PosPaymentPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   product<T extends Prisma.OrderItem$productArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.OrderItem$productArgs<ExtArgs>>): Prisma.Prisma__ProductClient<runtime.Types.Result.GetResult<Prisma.$ProductPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   variant<T extends Prisma.OrderItem$variantArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.OrderItem$variantArgs<ExtArgs>>): Prisma.Prisma__ProductVariantClient<runtime.Types.Result.GetResult<Prisma.$ProductVariantPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   categorySize<T extends Prisma.OrderItem$categorySizeArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.OrderItem$categorySizeArgs<ExtArgs>>): Prisma.Prisma__CategorySizeClient<runtime.Types.Result.GetResult<Prisma.$CategorySizePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
@@ -2030,6 +2914,16 @@ export interface OrderItemFieldRefs {
   readonly quantity: Prisma.FieldRef<"OrderItem", 'Int'>
   readonly unitPrice: Prisma.FieldRef<"OrderItem", 'Int'>
   readonly note: Prisma.FieldRef<"OrderItem", 'String'>
+  readonly paymentId: Prisma.FieldRef<"OrderItem", 'String'>
+  readonly roundNumber: Prisma.FieldRef<"OrderItem", 'Int'>
+  readonly roundClientId: Prisma.FieldRef<"OrderItem", 'String'>
+  readonly sentAt: Prisma.FieldRef<"OrderItem", 'DateTime'>
+  readonly sentByUserId: Prisma.FieldRef<"OrderItem", 'String'>
+  readonly waiterName: Prisma.FieldRef<"OrderItem", 'String'>
+  readonly printRequestedAt: Prisma.FieldRef<"OrderItem", 'DateTime'>
+  readonly printClaimId: Prisma.FieldRef<"OrderItem", 'String'>
+  readonly printClaimedAt: Prisma.FieldRef<"OrderItem", 'DateTime'>
+  readonly printedAt: Prisma.FieldRef<"OrderItem", 'DateTime'>
 }
     
 
@@ -2428,6 +3322,25 @@ export type OrderItemDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Int
    * Limit how many OrderItems to delete.
    */
   limit?: number
+}
+
+/**
+ * OrderItem.payment
+ */
+export type OrderItem$paymentArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the PosPayment
+   */
+  select?: Prisma.PosPaymentSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the PosPayment
+   */
+  omit?: Prisma.PosPaymentOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PosPaymentInclude<ExtArgs> | null
+  where?: Prisma.PosPaymentWhereInput
 }
 
 /**

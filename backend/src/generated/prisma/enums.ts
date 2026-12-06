@@ -12,7 +12,8 @@
 export const Role = {
   platform_admin: 'platform_admin',
   store_owner: 'store_owner',
-  store_staff: 'store_staff'
+  store_staff: 'store_staff',
+  store_waiter: 'store_waiter'
 } as const
 
 export type Role = (typeof Role)[keyof typeof Role]

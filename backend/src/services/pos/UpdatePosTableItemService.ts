@@ -1,4 +1,4 @@
-import { PosItemNotFoundError, PosTableNotOpenError } from "../../errors/pos/PosErrors.js";
+import { PosItemAlreadyPaidError, PosItemNotFoundError, PosTableNotOpenError } from "../../errors/pos/PosErrors.js";
 import prismaClient from "../../prisma/index.js";
 import { assertPosPlan } from "./assertPosPlan.js";
 import { loadPosTableDetail, lockPosOrder, recalculateTableTotals } from "./posTableHelpers.js";
@@ -23,14 +23,23 @@ class UpdatePosTableItemService {
             }
 
             // Escopo pela mesa: item de outra mesa/tenant cai em 404.
-            const { count } = await tx.orderItem.updateMany({
+            const item = await tx.orderItem.findFirst({
                 where: { id: itemId, orderId: tableId },
-                data: { quantity }
+                select: { paymentId: true }
             });
 
-            if (count === 0) {
+            if (!item) {
                 throw new PosItemNotFoundError();
             }
+
+            if (item.paymentId !== null) {
+                throw new PosItemAlreadyPaidError();
+            }
+
+            await tx.orderItem.update({
+                where: { id: itemId },
+                data: { quantity }
+            });
 
             await recalculateTableTotals(tx, tableId);
 

@@ -9,6 +9,14 @@ export const posSaleSelect = {
     paymentMethod: true,
     total: true,
     cancelReason: true,
+    // Vazio em venda rápida e em mesas fechadas antes do pagamento por item.
+    posPayments: {
+        orderBy: { paidAt: "asc" },
+        select: {
+            paymentMethod: true,
+            amount: true
+        }
+    },
     items: {
         select: {
             name: true,

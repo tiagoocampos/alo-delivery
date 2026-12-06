@@ -15,6 +15,7 @@ enum Role {
   platform_admin
   store_owner
   store_staff
+  store_waiter // garçom: só mesas e rodadas
 }
 
 enum OrderStatus {
@@ -361,6 +362,7 @@ model Order {
   customer          Customer?               @relation(fields: [customerId], references: [id])
   items             OrderItem[]
   pushSubscriptions OrderPushSubscription[]
+  posPayments       PosPayment[]
 
   @@unique([tenantId, clientId])
   @@index([tenantId])
@@ -406,8 +408,21 @@ model OrderItem {
   quantity        Int
   unitPrice       Int     @map("unit_price") // centavos — preço travado no momento do pedido
   note            String?
+  paymentId       String? @map("payment_id") // mesa de balcão: preenchido = item já pago
+  // Rodada de mesa enviada para a cozinha. Null = lançado fora de rodada.
+  roundNumber     Int?      @map("round_number")
+  roundClientId   String?   @map("round_client_id") // idempotência do envio
+  sentAt          DateTime? @map("sent_at")
+  sentByUserId    String?   @map("sent_by_user_id") // quem lançou a rodada
+  waiterName      String?   @map("waiter_name") // nome congelado, só quando foi um garçom
+  // Impressão pelo computador do caixa: pedida e sem printedAt = aguardando.
+  printRequestedAt DateTime? @map("print_requested_at")
+  printClaimId     String?   @map("print_claim_id") // reserva de quem está imprimindo
+  printClaimedAt   DateTime? @map("print_claimed_at")
+  printedAt        DateTime? @map("printed_at")
 
   order         Order             @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  payment       PosPayment?       @relation(fields: [paymentId], references: [id], onDelete: SetNull)
   product       Product?          @relation(fields: [productId], references: [id])
   variant       ProductVariant?   @relation(fields: [variantId], references: [id])
   categorySize  CategorySize?     @relation(fields: [categorySizeId], references: [id])
@@ -417,6 +432,30 @@ model OrderItem {
 
   @@index([orderId])
   @@map("order_items")
+}
+
+// =========================================================
+// POS PAYMENT — pagamento (parcial ou total) de uma mesa de balcão. Os itens
+// pagos apontam pra cá (OrderItem.paymentId). Desfazer = apagar o pagamento.
+// Mesa com pagamentos entra no faturamento por eles (data do pagamento), e
+// não pelo total do pedido.
+// =========================================================
+
+model PosPayment {
+  id            String        @id @default(uuid())
+  tenantId      String        @map("tenant_id")
+  orderId       String        @map("order_id")
+  paymentMethod PaymentMethod @map("payment_method")
+  amount        Int // centavos, calculado pelo servidor a partir dos itens
+  clientId      String?       @map("client_id") // idempotência (uuid gerado no painel)
+  paidAt        DateTime      @default(now()) @map("paid_at")
+
+  order Order       @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  items OrderItem[]
+
+  @@unique([orderId, clientId])
+  @@index([tenantId, paidAt])
+  @@map("pos_payments")
 }
 
 // =========================================================

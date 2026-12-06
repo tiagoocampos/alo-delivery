@@ -5,7 +5,7 @@ import { importUpload } from "./config/importMulter.js";
 
 import { validateSchema } from "./middlewares/ValidateSchema.js";
 import { authenticate } from "./middlewares/Authenticate.js";
-import { requireTenant } from "./middlewares/RequireTenant.js";
+import { requireTenant, requireTenantAllowWaiter } from "./middlewares/RequireTenant.js";
 import { requireActiveSubscription } from "./middlewares/RequireActiveSubscription.js";
 import { authorize } from "./middlewares/Authorize.js";
 import { authenticateCustomer } from "./middlewares/AuthenticateCustomer.js";
@@ -56,6 +56,10 @@ import { RemovePosTableItemController } from "./controllers/pos/RemovePosTableIt
 import { ClosePosTableController } from "./controllers/pos/ClosePosTableController.js";
 import { DiscardPosTableController } from "./controllers/pos/DiscardPosTableController.js";
 import { CancelPosTableController } from "./controllers/pos/CancelPosTableController.js";
+import { PayPosTableItemsController } from "./controllers/pos/PayPosTableItemsController.js";
+import { UndoPosPaymentController } from "./controllers/pos/UndoPosPaymentController.js";
+import { AddPosRoundController } from "./controllers/pos/AddPosRoundController.js";
+import { GetPosRoundController } from "./controllers/pos/GetPosRoundController.js";
 import { GetDashboardRevenueController } from "./controllers/dashboard/GetDashboardRevenueController.js";
 import { GetDashboardSummaryController } from "./controllers/dashboard/GetDashboardSummaryController.js";
 import { GetDashboardTopProductsController } from "./controllers/dashboard/GetDashboardTopProductsController.js";
@@ -135,8 +139,18 @@ import {
     removePosTableItemSchema,
     closePosTableSchema,
     discardPosTableSchema,
-    cancelPosTableSchema
+    cancelPosTableSchema,
+    payPosTableItemsSchema,
+    undoPosPaymentSchema,
+    addPosRoundSchema,
+    getPosRoundSchema,
+    claimPosRoundPrintSchema,
+    posRoundPrintedSchema
 } from "./schemas/posSchema.js";
+import { createWaiterSchema, removeWaiterSchema } from "./schemas/teamSchema.js";
+import { ListPosMenuController } from "./controllers/pos/ListPosMenuController.js";
+import { PosPrintController } from "./controllers/pos/PosPrintController.js";
+import { WaiterController } from "./controllers/team/WaiterController.js";
 import {
     getDashboardRevenueSchema,
     getDashboardSummarySchema,
@@ -277,12 +291,24 @@ router.patch("/orders/:id/status", authenticate, requireTenant, requireActiveSub
  * PDV de balcão — venda da loja física. Mesas e venda rápida: dono e atendente
  * (plano completo); cancelar: só o dono.
  * ------------------------------------------------------------------------ */
-router.post("/pos/tables", authenticate, requireTenant, requireActiveSubscription, authorize("store_owner", "store_staff"), validateSchema(openPosTableSchema), new OpenPosTableController().handle);
-router.get("/pos/tables", authenticate, requireTenant, requireActiveSubscription, authorize("store_owner", "store_staff"), new ListPosTablesController().handle);
-router.get("/pos/tables/:id", authenticate, requireTenant, requireActiveSubscription, authorize("store_owner", "store_staff"), validateSchema(getPosTableSchema), new GetPosTableController().handle);
+router.post("/pos/tables", authenticate, requireTenantAllowWaiter, requireActiveSubscription, authorize("store_owner", "store_staff", "store_waiter"), validateSchema(openPosTableSchema), new OpenPosTableController().handle);
+router.get("/pos/tables", authenticate, requireTenantAllowWaiter, requireActiveSubscription, authorize("store_owner", "store_staff", "store_waiter"), new ListPosTablesController().handle);
+router.get("/pos/tables/:id", authenticate, requireTenantAllowWaiter, requireActiveSubscription, authorize("store_owner", "store_staff", "store_waiter"), validateSchema(getPosTableSchema), new GetPosTableController().handle);
 router.post("/pos/tables/:id/items", authenticate, requireTenant, requireActiveSubscription, authorize("store_owner", "store_staff"), validateSchema(addPosTableItemSchema), new AddPosTableItemController().handle);
 router.patch("/pos/tables/:id/items/:itemId", authenticate, requireTenant, requireActiveSubscription, authorize("store_owner", "store_staff"), validateSchema(updatePosTableItemSchema), new UpdatePosTableItemController().handle);
 router.delete("/pos/tables/:id/items/:itemId", authenticate, requireTenant, requireActiveSubscription, authorize("store_owner", "store_staff"), validateSchema(removePosTableItemSchema), new RemovePosTableItemController().handle);
+router.post("/pos/tables/:id/rounds", authenticate, requireTenantAllowWaiter, requireActiveSubscription, authorize("store_owner", "store_staff", "store_waiter"), validateSchema(addPosRoundSchema), new AddPosRoundController().handle);
+router.get("/pos/tables/:id/rounds/:number", authenticate, requireTenantAllowWaiter, requireActiveSubscription, authorize("store_owner", "store_staff", "store_waiter"), validateSchema(getPosRoundSchema), new GetPosRoundController().handle);
+// Garçom: além das mesas e rodadas acima, vê o cardápio do salão e pede reimpressão.
+router.get("/pos/menu", authenticate, requireTenantAllowWaiter, requireActiveSubscription, authorize("store_owner", "store_staff", "store_waiter"), new ListPosMenuController().handle);
+router.post("/pos/tables/:id/rounds/:number/print-request", authenticate, requireTenantAllowWaiter, requireActiveSubscription, authorize("store_owner", "store_staff", "store_waiter"), validateSchema(getPosRoundSchema), new PosPrintController().request);
+// Impressão pelo computador do caixa.
+router.get("/pos/print-queue", authenticate, requireTenant, requireActiveSubscription, authorize("store_owner", "store_staff"), new PosPrintController().list);
+router.post("/pos/tables/:id/rounds/:number/print-claim", authenticate, requireTenant, requireActiveSubscription, authorize("store_owner", "store_staff"), validateSchema(claimPosRoundPrintSchema), new PosPrintController().claim);
+router.post("/pos/tables/:id/rounds/:number/printed", authenticate, requireTenant, requireActiveSubscription, authorize("store_owner", "store_staff"), validateSchema(posRoundPrintedSchema), new PosPrintController().printed);
+router.post("/pos/tables/:id/rounds/:number/print-release", authenticate, requireTenant, requireActiveSubscription, authorize("store_owner", "store_staff"), validateSchema(claimPosRoundPrintSchema), new PosPrintController().release);
+router.post("/pos/tables/:id/payments", authenticate, requireTenant, requireActiveSubscription, authorize("store_owner", "store_staff"), validateSchema(payPosTableItemsSchema), new PayPosTableItemsController().handle);
+router.delete("/pos/tables/:id/payments/:paymentId", authenticate, requireTenant, requireActiveSubscription, authorize("store_owner", "store_staff"), validateSchema(undoPosPaymentSchema), new UndoPosPaymentController().handle);
 router.post("/pos/tables/:id/close", authenticate, requireTenant, requireActiveSubscription, authorize("store_owner", "store_staff"), validateSchema(closePosTableSchema), new ClosePosTableController().handle);
 router.delete("/pos/tables/:id", authenticate, requireTenant, requireActiveSubscription, authorize("store_owner", "store_staff"), validateSchema(discardPosTableSchema), new DiscardPosTableController().handle);
 router.patch("/pos/tables/:id/cancel", authenticate, requireTenant, requireActiveSubscription, authorize("store_owner"), validateSchema(cancelPosTableSchema), new CancelPosTableController().handle);
@@ -290,6 +316,13 @@ router.patch("/pos/tables/:id/cancel", authenticate, requireTenant, requireActiv
 router.post("/pos/sales", authenticate, requireTenant, requireActiveSubscription, authorize("store_owner", "store_staff"), validateSchema(createPosSaleSchema), new CreatePosSaleController().handle);
 router.get("/pos/sales", authenticate, requireTenant, requireActiveSubscription, authorize("store_owner", "store_staff"), validateSchema(listPosSalesSchema), new ListPosSalesController().handle);
 router.patch("/pos/sales/:id/cancel", authenticate, requireTenant, requireActiveSubscription, authorize("store_owner"), validateSchema(cancelPosSaleSchema), new CancelPosSaleController().handle);
+
+/* ---------------------------------------------------------------------------
+ * Equipe — o dono cria e remove os garçons
+ * ------------------------------------------------------------------------ */
+router.get("/team/waiters", authenticate, requireTenant, requireActiveSubscription, authorize("store_owner"), new WaiterController().list);
+router.post("/team/waiters", authenticate, requireTenant, requireActiveSubscription, authorize("store_owner"), validateSchema(createWaiterSchema), new WaiterController().create);
+router.delete("/team/waiters/:id", authenticate, requireTenant, requireActiveSubscription, authorize("store_owner"), validateSchema(removeWaiterSchema), new WaiterController().remove);
 
 /* ---------------------------------------------------------------------------
  * Dashboard — só store_owner (visão gerencial, não operacional)

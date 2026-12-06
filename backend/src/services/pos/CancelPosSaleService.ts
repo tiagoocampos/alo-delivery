@@ -1,5 +1,5 @@
 import { OrderNotFoundError } from "../../errors/order/OrderErrors.js";
-import { PosSaleAlreadyCanceledError } from "../../errors/pos/PosErrors.js";
+import { PosSaleAlreadyCanceledError, PosTableHasPaymentsError } from "../../errors/pos/PosErrors.js";
 import prismaClient from "../../prisma/index.js";
 import { posSaleSelect } from "./posSaleSelect.js";
 
@@ -33,6 +33,12 @@ class CancelPosSaleService {
 
         if (sale.status !== "entregue" && sale.status !== "aberta") {
             throw new PosSaleAlreadyCanceledError();
+        }
+
+        // Mesa aberta com pagamento: o dinheiro já entrou, então cancelar não pode
+        // sumir com ele sem o lojista desfazer o pagamento antes.
+        if (sale.status === "aberta" && await prismaClient.posPayment.count({ where: { orderId: sale.id } }) > 0) {
+            throw new PosTableHasPaymentsError();
         }
 
         // updateMany com o status lido no where: dois cancelamentos simultâneos

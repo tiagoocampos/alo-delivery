@@ -1,5 +1,6 @@
 import prismaClient from "../../prisma/index.js";
 import { getDayRange } from "../../utils/dateRange.js";
+import { findPosPayments, orderRevenueAmount } from "../../utils/orderRevenue.js";
 
 interface GetOrdersSummaryServiceProps {
     tenantId: string;
@@ -28,19 +29,29 @@ class GetOrdersSummaryService {
             select: {
                 status: true,
                 total: true,
-                origin: true
+                origin: true,
+                _count: { select: { posPayments: true } }
             }
         });
+        const payments = await findPosPayments(tenantId, start, end);
 
         const totalOrdersIncludingCancelled = orders.length;
         const validOrders = orders.filter(order => order.status !== "cancelado");
         const totalOrders = validOrders.length;
-        const totalRevenue = validOrders.reduce((sum, order) => sum + order.total, 0);
         const onlineRevenue = validOrders
             .filter(order => order.origin === "online")
             .reduce((sum, order) => sum + order.total, 0);
-        const balcaoRevenue = totalRevenue - onlineRevenue;
-        const averageTicket = totalOrders > 0 ? Math.round(totalRevenue / totalOrders) : 0;
+        // Balcão: vendas sem pagamento gravado pelo total, mesas pelos pagamentos do dia.
+        const balcaoRevenue =
+            validOrders
+                .filter(order => order.origin === "balcao")
+                .reduce((sum, order) => sum + orderRevenueAmount(order), 0) +
+            payments.reduce((sum, payment) => sum + payment.amount, 0);
+        const totalRevenue = onlineRevenue + balcaoRevenue;
+        // Ticket médio continua sendo o valor médio dos pedidos fechados.
+        const averageTicket = totalOrders > 0
+            ? Math.round(validOrders.reduce((sum, order) => sum + order.total, 0) / totalOrders)
+            : 0;
 
         return {
             totalOrders,

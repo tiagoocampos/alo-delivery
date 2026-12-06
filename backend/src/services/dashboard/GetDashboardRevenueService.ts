@@ -1,6 +1,6 @@
 import prismaClient from "../../prisma/index.js";
 import { formatDateOnly, getDayRange, shiftDateKey } from "../../utils/dateRange.js";
-import { revenueDate, revenueOrdersWhere } from "../../utils/orderRevenue.js";
+import { findPosPayments, orderRevenueAmount, revenueDate, revenueOrdersWhere } from "../../utils/orderRevenue.js";
 
 interface GetDashboardRevenueServiceProps {
     tenantId: string;
@@ -22,17 +22,26 @@ class GetDashboardRevenueService {
                 origin: true,
                 createdAt: true,
                 closedAt: true,
-                total: true
+                total: true,
+                _count: { select: { posPayments: true } }
             }
         });
+        const payments = await findPosPayments(tenantId, rangeStart, rangeEnd);
 
         const byDate = new Map<string, { totalRevenue: number; totalOrders: number }>();
-        for (const order of orders) {
-            const key = formatDateOnly(revenueDate(order));
+        const add = (date: Date, revenue: number, orderCount: number) => {
+            const key = formatDateOnly(date);
             const entry = byDate.get(key) ?? { totalRevenue: 0, totalOrders: 0 };
-            entry.totalRevenue += order.total;
-            entry.totalOrders += 1;
+            entry.totalRevenue += revenue;
+            entry.totalOrders += orderCount;
             byDate.set(key, entry);
+        };
+
+        for (const order of orders) {
+            add(revenueDate(order), orderRevenueAmount(order), 1);
+        }
+        for (const payment of payments) {
+            add(payment.paidAt, payment.amount, 0);
         }
 
         const result: { date: string; totalRevenue: number; totalOrders: number }[] = [];
