@@ -310,7 +310,7 @@ router.post("/pos/tables/:id/rounds/:number/print-release", authenticate, requir
 router.post("/pos/tables/:id/payments", authenticate, requireTenant, requireActiveSubscription, authorize("store_owner", "store_staff"), validateSchema(payPosTableItemsSchema), new PayPosTableItemsController().handle);
 router.delete("/pos/tables/:id/payments/:paymentId", authenticate, requireTenant, requireActiveSubscription, authorize("store_owner", "store_staff"), validateSchema(undoPosPaymentSchema), new UndoPosPaymentController().handle);
 router.post("/pos/tables/:id/close", authenticate, requireTenant, requireActiveSubscription, authorize("store_owner", "store_staff"), validateSchema(closePosTableSchema), new ClosePosTableController().handle);
-router.delete("/pos/tables/:id", authenticate, requireTenant, requireActiveSubscription, authorize("store_owner", "store_staff"), validateSchema(discardPosTableSchema), new DiscardPosTableController().handle);
+router.delete("/pos/tables/:id", authenticate, requireTenantAllowWaiter, requireActiveSubscription, authorize("store_owner", "store_staff", "store_waiter"), validateSchema(discardPosTableSchema), new DiscardPosTableController().handle);
 router.patch("/pos/tables/:id/cancel", authenticate, requireTenant, requireActiveSubscription, authorize("store_owner"), validateSchema(cancelPosTableSchema), new CancelPosTableController().handle);
 
 router.post("/pos/sales", authenticate, requireTenant, requireActiveSubscription, authorize("store_owner", "store_staff"), validateSchema(createPosSaleSchema), new CreatePosSaleController().handle);
