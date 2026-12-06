@@ -28,6 +28,7 @@ class ListPosMenuService {
                         id: true,
                         name: true,
                         description: true,
+                        imageUrl: true,
                         basePrice: true,
                         isActive: true,
                         availability: true,
